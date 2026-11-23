@@ -126,7 +126,7 @@
     "allTreks": "All treks",
     "dayTreksFact": "{count} one-day treks · 31 hrs door to door",
     "weekend": {
-      "eyebrow": "The Sahyadri Weekend · every weekend till December · by train",
+      "eyebrow": "The Sahyadri Weekend · Batches 3–5 · by train",
       "eyebrowMobile": "The Sahyadri Weekend",
       "photosHeading": "From {from}",
       "photosSub": "Real photos from our last two batches. No stock, no filters. Solo trekkers welcome.",
@@ -138,8 +138,14 @@
       "goodToKnowLabel": "Good to know",
       "packingLabel": "What to pack",
       "whatsAppCta": "WhatsApp ‘{keyword}’",
-      "whatsAppHelp": "Send your name + number of seats to {phone}. We’ll confirm and share the payment link.",
-      "highlightAlbumCta": "See the full album →"
+      "whatsAppHelp": "Send your batch and number of people to {phone}.",
+      "highlightAlbumCta": "See the full album →",
+      "payHeading": "Pay the {amount} advance",
+      "payStep": "UPI {amount} per person to",
+      "sendStep": "WhatsApp the payment screenshot with your full name and age to",
+      "confirmStep": "We confirm your seat.",
+      "copy": "Copy",
+      "copied": "Copied"
     },
     "timeline": {
       "open": "Detailed timeline",

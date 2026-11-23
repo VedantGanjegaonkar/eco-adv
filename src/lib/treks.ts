@@ -57,6 +57,15 @@ export type PhotoHighlight = {
   albumSlug?: string
 }
 
+/** Where the advance goes. Shown as steps under the WhatsApp button. */
+export type Payment = {
+  /** “₹1,800” — per person. */
+  amount: string
+  upiName: string
+  /** As displayed — “94275 42636”; spaces are stripped when copied. */
+  upiNumber: string
+}
+
 export type TimelineItem = { time: string; what: string }
 
 /** One stretch of the trip — a day, or a named part of one. `day` counts from
@@ -103,6 +112,7 @@ export type WeekendProgramme = {
   packing?: string[]
   /** Booking terms, one line each. */
   booking: string[]
+  payment?: Payment
   /** Which batch the photos are from — “the 24–25 Oct batch”. */
   photosFrom: string
   /** Photos from that batch, in itinerary order. */
@@ -147,31 +157,34 @@ export const sahyadri: TrekRegion = {
     kind: 'The Sahyadri Weekend · Kokankada, a Bhandardara lakeside camp, the Sandhan canyon · by train, ex-Vadodara',
     kindShort: 'by train from Vadodara',
     dur: '2 days · 1 night',
-    price: '₹4,250',
+    price: '₹3,950',
     priceNote: 'per person, all in, Vadodara to Vadodara',
     advance: '₹1,800 advance',
     whatsAppKeyword: 'SANDHAN',
-    // The first four lines match card 8 and the caption word for word. Meals and
-    // rappelling updated 19 Nov 2026 (Amruteshwar temple + boating dropped).
+    // Price, inclusions, rappel, batches and booking terms follow the itinerary
+    // PDF sent to leads on WhatsApp (EASS-Sahyadri-Weekend-Itinerary, 23 Nov
+    // 2026) — the included / not-included lines word for word. Keep in step.
     included: [
-      'Train tickets Vadodara–Dadar (sleeper) both ways + all local transport, incl. Dadar–Kasara local',
-      'Open-jeep transfers between Kasara, the trailheads and the lake',
-      'Lakeside tent camping at Bhandardara + bonfire',
+      'Sleeper train tickets, Vadodara–Dadar, both ways',
+      'Local train, Dadar–Kasara, both ways',
+      'Jeep transfers throughout both days',
+      'Lakeside tent camping + bonfire',
+      'Rappelling at Sandhan Valley (120 ft)',
       'Forest entry charges',
-      'Meals: Day 1 dinner and Day 2 breakfast at the camp, Day 2 lunch',
-      'Rappelling charges in Sandhan Valley',
-      'EASS trek lead and local guides throughout',
+      'Campsite meals: Day 1 dinner, Day 2 breakfast and lunch',
+      'Trek lead and local guides',
     ],
     notIncluded: [
-      'All other meals — we halt for food on the trek and during travel; what you eat is your own choice',
-      'Anything not listed above',
+      'All other meals outside the campsite. We halt for food during travel and on the trek; what you eat is your own choice',
+      'Anything not listed under Included',
     ],
     mealsNote:
-      'Saturday night’s dinner and Sunday’s breakfast at the camp, and Sunday’s lunch, are included. For every other meal we halt for food on the trek and during travel; what you eat there is your own choice and cost.',
+      'Saturday night’s dinner and Sunday’s breakfast and lunch are included. For every other meal we halt during travel and on the trek; what you eat there is your own choice and cost.',
     difficulty:
       'Moderate. Two trek days back to back — a steep climb on Day 1, scrambling and water on Day 2. Minimum age 15.',
     goodToKnow: [
       'You will get wet on Day 2 — the crossings are waist-deep. Carry a change of clothes in a dry bag.',
+      'The 120 ft rappel is for everyone — helmet, harness and a guide on your rope.',
       'Trek shoes with grip, not sneakers.',
       'Board at Vadodara, at Surat (joins the train en route) or at Dadar (Mumbai participants join and leave there).',
       '8 of you per batch. Solo trekkers welcome — no strangers by Sunday.',
@@ -187,17 +200,20 @@ export const sahyadri: TrekRegion = {
       'Government ID — for the train and the forest check-posts',
     ],
     booking: [
-      '8 seats per batch — small batch, no exceptions',
-      '₹1,800 advance via UPI, balance on the train',
-      'Every batch closes when full',
+      '8 seats per batch — the batch closes when full',
+      'WhatsApp us your batch and number of people',
+      '₹1,800 advance per person via UPI locks your seat; balance paid on the trip',
     ],
+    // Advance by UPI to Chetan Joshi; the screenshot goes to the booking
+    // WhatsApp (site.phone) with full name and age (23 Nov 2026).
+    payment: { amount: '₹1,800', upiName: 'Chetan Joshi', upiNumber: '94275 42636' },
     // Seven from 24–25 Oct and the Kokankada sunset from 14–15 Nov make the
     // wall; the 14–15 Nov rappel gets its own block above it (19 Nov 2026).
     photosFrom: 'the 24–25 Oct and 14–15 Nov batches',
     highlight: {
-      eyebrow: 'New on the 14–15 Nov batch',
-      title: 'Rappelling in Sandhan Valley',
-      line: 'Harness, helmet and twin ropes down the rock wall in the valley, with the guides at the top and the bottom.',
+      eyebrow: 'Included in every batch',
+      title: 'A 120 ft rappel in Sandhan Valley',
+      line: 'Down the rock wall of the valley on Day 2. It is for everyone: helmet, harness and a guide on your rope. Photos from the 14–15 Nov batch.',
       albumSlug: 'sandhan-valley-14-nov-2026',
       photos: [
         {
@@ -256,19 +272,15 @@ export const sahyadri: TrekRegion = {
     ],
     timeline: {
       heading: 'Harishchandragad + Bhandardara camping + Sandhan Valley',
-      // Day 1 dates — every weekend from 28 Nov to the end of December, Sat–Sun,
-      // out on the Friday-night sleeper. B1 (14–15 Nov) has run: it is the
-      // gallery album now. The 21–22 Nov batch was cancelled (19 Nov 2026), so
-      // B2 is 28 Nov; booking messages carry the dates, not the id.
+      // Day 1 dates, Sat–Sun, out on the Friday-night sleeper. Numbered as in the
+      // itinerary PDF (23 Nov 2026): Batch 3 is the next one. B1 (14–15 Nov) ran
+      // and is the gallery album; 21–22 Nov was cancelled.
       batches: [
-        { id: 'B2', day1: '2026-11-28', seats: { total: 8 } },
-        { id: 'B3', day1: '2026-12-05', seats: { total: 8 } },
-        { id: 'B4', day1: '2026-12-12', seats: { total: 8 } },
-        { id: 'B5', day1: '2026-12-19', seats: { total: 8 } },
-        { id: 'B6', day1: '2026-12-26', seats: { total: 8 } },
+        { id: 'B3', day1: '2026-11-28', seats: { total: 8 } },
+        { id: 'B4', day1: '2026-12-05', seats: { total: 8 } },
+        { id: 'B5', day1: '2026-12-12', seats: { total: 8 } },
       ],
-      // Only the outbound train has clock times; the rest is by part of day
-      // until the return train and the day's timings are confirmed.
+      // The trains have clock times; the rest is by part of day.
       blocks: [
         {
           day: 0,
@@ -286,13 +298,13 @@ export const sahyadri: TrekRegion = {
         {
           day: 1,
           title: 'Harishchandragad',
-          summary: 'Local to Kasara, open jeeps to the trailhead, the climb and Kokankada',
+          summary: 'Local to Kasara, jeeps to the trailhead, the climb, and sunset at Kokankada',
           items: [
             { time: 'Early AM', what: 'Arrive Dadar — Mumbai participants join here · local train Dadar → Kasara (about 2 hrs)' },
-            { time: 'Morning', what: 'Open jeeps from Kasara to the Harishchandragad trailhead · start the climb' },
+            { time: 'Morning', what: 'Jeeps from Kasara to the Harishchandragad trailhead · start the climb' },
             {
-              time: 'Afternoon',
-              what: 'Walk out to Kokankada, the concave cliff — sit with your feet over a ~1,000 m drop. The last stop of the day.',
+              time: 'Sunset',
+              what: 'The day ends at Kokankada, the concave cliff — sit with your feet over the edge and watch the sun go down.',
             },
           ],
         },
@@ -300,24 +312,28 @@ export const sahyadri: TrekRegion = {
           day: 1,
           label: 'Evening',
           title: 'Your night in the Sahyadris',
-          summary: 'Lakeside tents at Bhandardara, bonfire & grill',
+          summary: 'Lakeside tents, dinner, bonfire and a guitar',
           items: [
             { time: 'Evening', what: 'Jeeps to Bhandardara · tents pitched on the lakeside, nothing between you and the water' },
             {
               time: 'Night',
-              what: 'Campsite dinner — bhakri, pithla, dal-rice — then the bonfire and whatever you grill over the coals',
+              what: 'Campsite dinner — bhakri, pithla, dal-rice — then the bonfire, one guitar and whatever you grill over the coals',
             },
           ],
         },
         {
           day: 2,
           title: 'Sandhan Valley',
-          summary: 'The canyon — rope, raft, waist-deep · rappelling down the valley wall',
+          summary: 'The Valley of Shadows — rope, raft, waist-deep · a 120 ft rappel',
           items: [
             { time: 'Early AM', what: 'Breakfast at camp · open jeeps along the lake to the Sandhan trailhead' },
             {
               time: 'Morning',
-              what: 'Descend into the valley of shadows — a canyon about 200 ft deep and 3 ft wide. Rope sections, boulder scrambles and the water crossings: rope, raft, waist-deep. Rappelling down the valley wall — harness, helmet and ropes, with the guides.',
+              what: 'Down into the Valley of Shadows — a canyon about 200 ft deep and 3 ft wide at its narrowest. Rope sections, boulder scrambles and the water crossings by rope and raft, waist-deep.',
+            },
+            {
+              time: 'Rappel',
+              what: 'A 120 ft rappel down the valley wall, included — for everyone, with helmet, harness and a guide on your rope.',
             },
             { time: 'Afternoon', what: 'Out of the valley · lunch (included)' },
             {
@@ -330,8 +346,8 @@ export const sahyadri: TrekRegion = {
           day: 3,
           label: 'Morning',
           title: 'Home',
-          summary: 'Into Vadodara on Monday morning — in office with a story',
-          items: [{ time: 'Morning', what: 'Arrive Vadodara. In office Monday with a story.' }],
+          summary: 'Back in Vadodara by 5:30 AM Monday — in office with a story',
+          items: [{ time: '5:30 AM', what: 'Back in Vadodara. In office Monday with a story.' }],
         },
       ],
     },

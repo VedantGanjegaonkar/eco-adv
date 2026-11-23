@@ -4,6 +4,7 @@ import { addDays, formatDay } from '@/lib/dates'
 import TimelineDialog from './TimelineDialog'
 import BatchPhotos from './BatchPhotos'
 import PhotoHighlight from './PhotoHighlight'
+import PaymentSteps from './PaymentSteps'
 import { weekendBookingMessage, type WeekendProgramme as Programme } from '@/lib/treks'
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -235,6 +236,20 @@ export default function WeekendProgramme({ programme: p }: { programme: Programm
             <p className="mt-3 mb-0 text-[13px] leading-[1.5] text-ink-soft lg:text-[14px]">
               {t('whatsAppHelp', { phone: site.phoneDisplay })}
             </p>
+            {p.payment && (
+              <PaymentSteps
+                payment={p.payment}
+                whatsAppDisplay={site.phoneDisplay}
+                labels={{
+                  heading: t('payHeading', { amount: p.payment.amount }),
+                  pay: t('payStep', { amount: p.payment.amount }),
+                  send: t('sendStep'),
+                  confirm: t('confirmStep'),
+                  copy: t('copy'),
+                  copied: t('copied'),
+                }}
+              />
+            )}
           </aside>
         </div>
       </div>
