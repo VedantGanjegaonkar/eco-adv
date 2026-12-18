@@ -21,12 +21,21 @@ export default async function TreksIndex({ locale }: { locale: string }) {
       <Header />
       <main>
         <section className="border-b border-line bg-cream">
-          <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-4 lg:flex lg:items-baseline lg:justify-between lg:gap-10 lg:px-14 lg:pt-7 lg:pb-6">
-            <h1 className="m-0 font-serif text-[28px] leading-[1.1] font-normal text-forest-950 lg:text-[36px]">
-              {t('heading')}
-            </h1>
-            <p className="mt-1 mb-0 max-w-[560px] text-[15px] leading-[1.45] text-ink-soft lg:mt-0 lg:text-right lg:text-[16px]">
-              {t('sub')}
+          <div className="mx-auto max-w-[1440px] px-5 pt-5 pb-6 lg:px-14 lg:pt-7 lg:pb-9">
+            <div className="lg:flex lg:items-baseline lg:justify-between lg:gap-10">
+              <h1 className="m-0 font-serif text-[28px] leading-[1.1] font-normal text-forest-950 lg:text-[36px]">
+                {t('heading')}
+              </h1>
+              <p className="mt-1 mb-0 max-w-[560px] text-[15px] leading-[1.45] text-ink-soft lg:mt-0 lg:text-right lg:text-[16px]">
+                {t('sub')}
+              </p>
+            </div>
+            {/* What the treks are about, beyond the logistics above. */}
+            <p className="mt-5 mb-0 max-w-[1040px] font-serif text-[22px] leading-[1.25] text-balance text-forest-800 lg:mt-7 lg:text-[30px]">
+              {t('lead')}
+            </p>
+            <p className="mt-2 mb-0 max-w-[640px] text-[15px] leading-[1.55] text-ink-soft lg:mt-3 lg:text-[17px]">
+              {t('leadSub')}
             </p>
           </div>
         </section>
