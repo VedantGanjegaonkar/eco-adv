@@ -110,7 +110,8 @@ const SETS = [
       {
         src: `${WIN}/Downloads/slide_04.jpg.jpeg`,
         out: 'weekend-13-sandhan-gate.jpg',
-        extract: { left: 82, top: 254, width: 864, height: 566 },
+        // As high as the card allows: above 248 the tape and the frame show.
+        extract: { left: 77, top: 248, width: 878, height: 562 },
         longEdge: 1400,
         quality: 86,
       },

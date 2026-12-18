@@ -62,7 +62,15 @@ export type DayTrek = {
 
 /** A photo from a batch that ran. Orientation comes from the image itself;
  *  captions name the place and the day, never the people. */
-export type BatchPhoto = { src: StaticImageData; alt: string; caption: string }
+export type BatchPhoto = {
+  src: StaticImageData
+  alt: string
+  caption: string
+  /** Literal Tailwind class for which part of a landscape stays in view when
+   *  the desktop wall crops it to the row height — `lg:object-top` keeps a
+   *  sign at the top of the frame and lets the ground go instead. */
+  position?: string
+}
 
 export type PhotoHighlight = {
   eyebrow: string
@@ -466,6 +474,8 @@ export const sandhanRatangad: TrekPage = {
       },
       {
         src: wkSandhanGate,
+        // The arch board sits on the top edge; any crop comes off the ground.
+        position: 'lg:object-top',
         caption: 'Day 2 · Into the valley, at the gate',
         alt: 'The batch of eight and their trek leader standing under the green arched forest gate at the start of Sandhan Valley, trees behind and a shaft of sunlight falling through',
       },
