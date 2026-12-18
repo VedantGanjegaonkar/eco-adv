@@ -59,7 +59,8 @@ export type DayTrek = {
 }
 
 /** A photo from a batch that ran. Orientation comes from the image itself;
- *  captions name the place and the day, never the people. */
+ *  captions name the place or the moment — no “Day 1 / Day 2” (18 Dec) —
+ *  and never the people. */
 export type BatchPhoto = {
   src: StaticImageData
   alt: string
@@ -452,12 +453,12 @@ export const sandhanRatangad: TrekPage = {
           src: wkRappelRope,
           // The climber is low in the frame.
           position: 'object-[50%_72%]',
-          caption: 'Day 2 · On the rope',
+          caption: 'On the rope',
           alt: 'A trekker in a red helmet on the twin ropes near the foot of the rappel wall in Sandhan Valley, trees and sky above',
         },
         {
           src: wkRaft,
-          caption: 'Day 2 · The raft crossing',
+          caption: 'The raft crossing',
           alt: 'A trekker on a small barrel raft pulled along a guide rope through a deep pool between the Sandhan canyon walls, a guide waist-deep in the water',
         },
       ],
@@ -470,34 +471,34 @@ export const sandhanRatangad: TrekPage = {
       {
         // Not the entrance arch — that is the header already (18 Dec).
         src: wkRatangadTrail,
-        caption: 'Day 1 · The trail to Ratangad',
+        caption: 'The trail to Ratangad',
         alt: 'A railed dirt path along a ridge of dry grass towards the rock pinnacle of Ratangad, under a blue sky with white clouds',
       },
       {
         src: wkNightCamp,
-        caption: 'Day 1 night · Fairy lights and one guitar',
+        caption: 'Fairy lights and one guitar',
         alt: 'The batch sitting on a ground sheet in front of tents strung with fairy lights at night, one of them playing a guitar, the dark outline of the hills behind',
       },
       {
         src: sdCampSunrise,
-        caption: 'Day 2 · Sunrise at the lakeside camp',
+        caption: 'Sunrise at the lakeside camp',
         alt: 'The sun rising over the hills behind Bhandardara lake, an orange tent on the dry grass of the camp in the foreground',
       },
       {
         src: wkJeep,
-        caption: 'Day 2 · Open jeep along the lake',
+        caption: 'Open jeep along the lake',
         alt: 'Trekkers riding in an open jeep above Bhandardara lake, green fields and a flat-topped hill behind them',
       },
       {
         src: wkSandhanGate,
         // 28–29 Nov batch. 4:3, so the 2-column tile would crop it; keep it whole.
         fit: 'contain',
-        caption: 'Day 2 · Into the valley, at the gate',
+        caption: 'Into the valley, at the gate',
         alt: 'The batch of eight and their trek leader standing under the green arched forest gate at the start of Sandhan Valley, trees behind and a shaft of sunlight falling through',
       },
       {
         src: wkCanyon,
-        caption: 'Day 2 · Into the valley of shadows',
+        caption: 'Into the valley of shadows',
         alt: 'Three trekkers on the boulders of the Sandhan canyon floor, sheer rock walls on both sides and a shaft of light at the far end',
       },
     ],
@@ -618,27 +619,27 @@ export const kokankadaBhairavgad: TrekPage = {
     photos: [
       {
         src: sdTemple,
-        caption: 'Day 1 · Harishchandreshwar temple',
+        caption: 'Harishchandreshwar temple',
         alt: 'The carved stone shikhara of the Harishchandreshwar temple against a clear blue sky, a trekker standing at its foot',
       },
       {
         src: sdKedareshwar,
-        caption: 'Day 1 · Kedareshwar cave',
+        caption: 'Kedareshwar cave',
         alt: 'Inside Kedareshwar cave: the Shivling on its plinth in still, waist-deep water under the rock ceiling, trekkers wading around it',
       },
       {
         src: ratKonkankada,
-        caption: 'Day 1 · Kokankada',
+        caption: 'Kokankada',
         alt: 'A trekker at the edge of Konkan Kada pointing out across the valley, the concave cliff falling away behind, flowers in the foreground',
       },
       {
         src: wkKokankada,
-        caption: 'Day 1 · Feet over the edge',
+        caption: 'Feet over the edge',
         alt: 'A trekker’s feet hanging over the edge of Kokankada, a sharp ridge and pinnacle falling away into the haze far below',
       },
       {
         src: sdJeepDusk,
-        caption: 'Day 2 · Riding up top, at dusk',
+        caption: 'Riding up top, at dusk',
         alt: 'Trekkers sitting on the roof of a white open jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
       },
     ],
