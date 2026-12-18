@@ -24,7 +24,8 @@
  */
 import type { StaticImageData } from 'next/image'
 import { addDays, formatRange } from '@/lib/dates'
-import sandhanCover from '@/assets/treks/sahyadri/cover-ratangad-gate.jpg'
+import sandhanCover from '@/assets/treks/sahyadri/cover-ratangad-arch.jpg'
+import ratangadGateGroup from '@/assets/treks/sahyadri/cover-ratangad-gate.jpg'
 import hariharCover from '@/assets/treks/harihar/cover.jpg'
 import dayNaneghat from '@/assets/treks/sahyadri/day-naneghat.jpg'
 import dayHarish from '@/assets/treks/sahyadri/day-harishchandragad.jpg'
@@ -164,6 +165,8 @@ export type TrekPage = {
   coverAlt?: string
   /** Literal Tailwind object-position class for the hero and card crops. */
   coverPosition?: string
+  /** The treks-list card's photo, when it should differ from the header's. */
+  card?: { src: StaticImageData; alt: string; position?: string }
   /** A small cover (under ~1000 px) is shown inset at about its own size
    *  beside the title on a dark band, never stretched full-bleed. */
   coverInset?: boolean
@@ -392,11 +395,18 @@ export const sandhanRatangad: TrekPage = {
   region: 'Bhandardara · Ahmednagar, Maharashtra',
   summary:
     'Our best seller. Ratangad, a lakeside night at Bhandardara, then down into the Sandhan canyon with a 120 ft rappel — overnight train both ways from Vadodara.',
-  // The 5–6 Dec batch under the Ratangad entrance arch, the fort's pinnacle behind.
+  // The Ratangad entrance arch, 6 Dec, the fort's pinnacle framed in it. Held
+  // near the top on desktop so the board on the arch stays in.
   cover: sandhanCover,
   coverAlt:
-    'The batch under the wooden Ratangad entrance arch of the Kalsubai Harishchandragad sanctuary on a dry, sunny morning, the pinnacle of Ratangad in the haze behind them',
-  coverPosition: 'object-[50%_54%]',
+    'The wooden Ratangad entrance arch of the Kalsubai Harishchandragad sanctuary, its board reading Ratangad Praveshdwar, the pinnacle of Ratangad rising in the haze beyond dry grassland',
+  coverPosition: 'object-[50%_15%]',
+  // The list card keeps the batch under the same arch.
+  card: {
+    src: ratangadGateGroup,
+    alt: 'The batch under the wooden Ratangad entrance arch on a dry, sunny morning, the pinnacle of Ratangad in the haze behind them',
+    position: 'object-[50%_54%]',
+  },
   weekend: {
     title: 'Sandhan Valley + Ratangad',
     eyebrow: 'Best seller · every January weekend · by train',
@@ -452,9 +462,9 @@ export const sandhanRatangad: TrekPage = {
     // last moved to Kokankada), 18 Dec.
     photos: [
       {
-        // The cover, again: Day 1 starts here. Pinned to the top so the
+        // The list card's photo: Day 1 starts here. Pinned to the top so the
         // tile's crop never touches the curved arch and its sign.
-        src: sandhanCover,
+        src: ratangadGateGroup,
         position: 'object-top',
         caption: 'Day 1 · Ratangad pravesh dwar',
         alt: 'The batch under the wooden Ratangad entrance arch of the Kalsubai Harishchandragad sanctuary, its curved board reading Ratangad Praveshdwar, the pinnacle of Ratangad in the haze behind',

@@ -11,6 +11,9 @@ const coverSizes = '(min-width:1440px) 427px, (min-width:1024px) 30vw, (min-widt
 export default function TrekCard({ trek }: { trek: TrekPage }) {
   const t = useTranslations('treksPage')
   const p = trek.weekend
+  const photo =
+    trek.card ??
+    (trek.cover ? { src: trek.cover, alt: trek.coverAlt ?? '', position: trek.coverPosition } : undefined)
   const batches = p.timeline.batches
   // “2–3, 9–10, 16–17 Jan” when every batch sits in one month, else each range in full.
   const month = monthShort(addDays(batches[0].day1, 0))
@@ -27,14 +30,14 @@ export default function TrekCard({ trek }: { trek: TrekPage }) {
       className="group flex flex-col overflow-hidden rounded-[4px] border border-line bg-cream transition-shadow hover:shadow-[0_8px_30px_rgba(12,42,23,.10)]"
     >
       <span className="relative block aspect-[4/3] w-full overflow-hidden bg-forest-950">
-        {trek.cover ? (
+        {photo ? (
           <Image
-            src={trek.cover}
-            alt={trek.coverAlt ?? ''}
+            src={photo.src}
+            alt={photo.alt}
             fill
             placeholder="blur"
             sizes={coverSizes}
-            className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${trek.coverPosition ?? ''}`}
+            className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${photo.position ?? ''}`}
           />
         ) : (
           <span className="absolute inset-0 flex items-end p-5">

@@ -101,11 +101,14 @@ const SETS = [
         quality: 80,
       })),
       // Sandhan Valley + Ratangad, January 2027 (18 Dec 2026): the 5–6 Dec batch.
-      // The cover is the batch under the Ratangad entrance arch. The night camp
+      // The batch under the Ratangad entrance arch leads the wall and is the
+      // treks-list card. The night camp
       // is the original photo; the canyon only exists as an Instagram card
       // (slide_06), so `extract` cuts the photo out of the polaroid frame — no
       // card text, tape or second polaroid.
       { src: `${WIN}/Downloads/group.jpeg`, out: 'cover-ratangad-gate.jpg', longEdge: 2000, quality: 80 },
+      // The page's header (18 Dec): the Ratangad arch, wide, the pinnacle framed in it.
+      { src: `${WIN}/Downloads/PXL_20261206_030807592.MP.jpg`, out: 'cover-ratangad-arch.jpg', longEdge: 2400, quality: 80 },
       { src: `${WIN}/Downloads/camping_night_moody.jpg.jpeg`, out: 'weekend-12-night-camp.jpg', longEdge: 1400, quality: 82 },
       // The Sandhan gate, from the original (28–29 Nov batch, 18 Dec): uncropped,
       // so the whole arch board stays in.
