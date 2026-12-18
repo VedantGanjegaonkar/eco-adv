@@ -36,6 +36,7 @@ import wkCanyon from '@/assets/treks/sahyadri/weekend-07-canyon.jpg'
 import wkRaft from '@/assets/treks/sahyadri/weekend-10-raft.jpg'
 import wkRappelRope from '@/assets/treks/sahyadri/weekend-11a-rappel-rope.jpg'
 import wkNightCamp from '@/assets/treks/sahyadri/weekend-12-night-camp.jpg'
+import wkRatangadTrail from '@/assets/treks/sahyadri/weekend-15-ratangad-trail.jpg'
 import wkSandhanGate from '@/assets/treks/sahyadri/weekend-13-sandhan-gate.jpg'
 import ratKonkankada from '@/assets/gallery/ratangad/batch-4-konkankada.jpg'
 import sdKokankadaSunset from '@/assets/gallery/sandhan-14-nov/01-kokankada-sunset.jpg'
@@ -467,12 +468,10 @@ export const sandhanRatangad: TrekPage = {
     // at eight when adding or removing a photo.
     photos: [
       {
-        // The list card's photo: Day 1 starts here. Pinned to the top so the
-        // tile's crop never touches the curved arch and its sign.
-        src: ratangadGateGroup,
-        position: 'object-top',
-        caption: 'Day 1 · Ratangad pravesh dwar',
-        alt: 'The batch under the wooden Ratangad entrance arch of the Kalsubai Harishchandragad sanctuary, its curved board reading Ratangad Praveshdwar, the pinnacle of Ratangad in the haze behind',
+        // Not the entrance arch — that is the header already (18 Dec).
+        src: wkRatangadTrail,
+        caption: 'Day 1 · The trail to Ratangad',
+        alt: 'A railed dirt path along a ridge of dry grass towards the rock pinnacle of Ratangad, under a blue sky with white clouds',
       },
       {
         src: wkNightCamp,
