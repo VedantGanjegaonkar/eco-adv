@@ -290,9 +290,10 @@ const homeMorning: TimelineBlock = {
 // ---------------------------------------------------------------------------
 // A — Harihar Fort + Bhaskargad
 //
-// Still to confirm (KT §3), so left off the page: the railhead (Nashik Road or
-// Igatpuri), the base village, which fort runs on Day 1, the campsite, the
-// hours up and down each fort, the altitude and the minimum age. No batch has
+// The day order is from ops (18 Dec 2026): Bhaskargad for the sunset on Day 1,
+// Harihar early on Day 2. Still to confirm (KT §3), so left off the page: the
+// railhead (Nashik Road or Igatpuri), the base village by name, the campsite,
+// the hours up and down each fort, the altitude and the minimum age. No batch has
 // run yet, so no photo wall; the cover is the staircase photo from the
 // January creative (18 Dec 2026), inset because it is only 399×501.
 
@@ -301,7 +302,7 @@ export const hariharBhaskargad: TrekPage = {
   title: 'Harihar Fort',
   region: 'Trimbakeshwar range · Nashik, Maharashtra',
   summary:
-    'Harihar’s rock-cut staircase, carved into the cliff at about 80°, and Bhaskargad — two forts, a night in tents, and the overnight train both ways from Vadodara.',
+    'Sunset from Bhaskargad, a historic watchtower fort, a night in tents, then Harihar’s rock-cut steps at about 80° early the next morning — overnight train both ways from Vadodara.',
   cover: hariharCover,
   coverAlt:
     'The rock-cut staircase of Harihar Fort running straight up the face of the rock, trekkers in a line on the steps, a trekker with an orange backpack sitting on the rock in the foreground',
@@ -342,12 +343,14 @@ export const hariharBhaskargad: TrekPage = {
         departureNight,
         {
           day: 1,
-          title: 'Into the Trimbakeshwar range',
-          summary: 'Train and jeeps to the base village, the first of the two forts',
+          title: 'Bhaskargad, for the sunset',
+          summary: 'The base village, a local Marathi lunch, then up Bhaskargad for the sunset',
           items: [
             { time: 'Early AM', what: 'Arrive Dadar — Mumbai participants join here · train to the railhead' },
-            { time: 'Morning', what: 'Jeeps to the base village · start the first climb' },
-            { time: 'Afternoon', what: 'Down off the first fort · jeeps to the campsite' },
+            { time: 'Morning', what: 'Jeeps to the base village' },
+            { time: 'Lunch', what: 'Lunch at the base village — local Marathi food' },
+            { time: 'Afternoon', what: 'Trek up Bhaskargad, a historic watchtower fort' },
+            { time: 'Sunset', what: 'Watch the sunset from the top · down to the campsite' },
           ],
         },
         {
@@ -362,11 +365,12 @@ export const hariharBhaskargad: TrekPage = {
         },
         {
           day: 2,
-          title: 'The second fort',
-          summary: 'Breakfast at camp, the second climb, lunch, the train home',
+          title: 'Harihar Fort',
+          summary: 'Up Harihar’s 80° rock-cut steps early, and the day on the fort',
           items: [
-            { time: 'Early AM', what: 'Breakfast at camp (included) · jeeps to the second base' },
-            { time: 'Morning', what: 'The second climb, up and down' },
+            { time: 'Early AM', what: 'Breakfast at camp (included) · start up Harihar Fort early' },
+            { time: 'Morning', what: 'The rock-cut steps, at about 80°, to the top' },
+            { time: 'Midday', what: 'The day on the fort · back down to the base' },
             { time: 'Afternoon', what: 'Lunch (included)' },
             {
               time: 'Evening',
