@@ -54,8 +54,8 @@ function Photo({ photo, size }: { photo: BatchPhoto; size: (typeof SIZES)[keyof 
           placeholder="blur"
           className={
             landscape
-              ? `h-auto w-full lg:h-full ${contain ? 'lg:object-contain' : 'lg:object-cover'}`
-              : 'h-full w-full object-cover'
+              ? `h-auto w-full lg:h-full ${contain ? 'lg:object-contain' : `lg:object-cover ${photo.position ?? ''}`}`
+              : `h-full w-full object-cover ${photo.position ?? ''}`
           }
         />
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(12,42,23,0)_0%,rgba(12,42,23,.72)_100%)] px-3 pt-8 pb-2.5 text-[12px] font-semibold tracking-[.04em] text-cream lg:px-4 lg:pb-3 lg:text-[13px]">

@@ -68,7 +68,7 @@ export type BatchPhoto = {
    *  (a sign along the top) and whose shape does not match the tile. */
   fit?: 'contain'
   /** Literal Tailwind object-position class for where a crop keeps focus —
-   *  used by the highlight's single photo on phones. */
+   *  `object-top` keeps a sign along the top and lets the ground go. */
   position?: string
 }
 
@@ -451,6 +451,14 @@ export const sandhanRatangad: TrekPage = {
     // Ratangad wall, the 200 ft walls and the dusk jeep ride came off (the
     // last moved to Kokankada), 18 Dec.
     photos: [
+      {
+        // The cover, again: Day 1 starts here. Pinned to the top so the
+        // tile's crop never touches the curved arch and its sign.
+        src: sandhanCover,
+        position: 'object-top',
+        caption: 'Day 1 · Ratangad pravesh dwar',
+        alt: 'The batch under the wooden Ratangad entrance arch of the Kalsubai Harishchandragad sanctuary, its curved board reading Ratangad Praveshdwar, the pinnacle of Ratangad in the haze behind',
+      },
       {
         src: wkNightCamp,
         caption: 'Day 1 night · Fairy lights and one guitar',
