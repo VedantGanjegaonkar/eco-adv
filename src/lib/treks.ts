@@ -37,7 +37,6 @@ import wkRaft from '@/assets/treks/sahyadri/weekend-10-raft.jpg'
 import wkRappelRope from '@/assets/treks/sahyadri/weekend-11a-rappel-rope.jpg'
 import wkNightCamp from '@/assets/treks/sahyadri/weekend-12-night-camp.jpg'
 import wkSandhanGate from '@/assets/treks/sahyadri/weekend-13-sandhan-gate.jpg'
-import wkCanyonLaugh from '@/assets/treks/sahyadri/weekend-14-canyon-laugh.jpg'
 import ratKonkankada from '@/assets/gallery/ratangad/batch-4-konkankada.jpg'
 import sdKokankadaSunset from '@/assets/gallery/sandhan-14-nov/01-kokankada-sunset.jpg'
 import sdTemple from '@/assets/gallery/sandhan-14-nov/00a-temple.jpg'
@@ -443,7 +442,7 @@ export const sandhanRatangad: TrekPage = {
     highlight: {
       eyebrow: 'Included in every batch',
       title: 'A 120 ft rappel in Sandhan Valley',
-      line: 'Down the rock wall of the valley on Day 2. It is for everyone: helmet, harness and a guide on your rope. Photo from the 14–15 Nov batch.',
+      line: 'Down the rock wall of the valley on Day 2. It is for everyone: helmet, harness and a guide on your rope.',
       albumSlug: 'sandhan-valley-14-nov-2026',
       photos: [
         {
@@ -453,13 +452,17 @@ export const sandhanRatangad: TrekPage = {
           caption: 'Day 2 · On the rope',
           alt: 'A trekker in a red helmet on the twin ropes near the foot of the rappel wall in Sandhan Valley, trees and sky above',
         },
+        {
+          src: wkRaft,
+          caption: 'Day 2 · The raft crossing',
+          alt: 'A trekker on a small barrel raft pulled along a guide rope through a deep pool between the Sandhan canyon walls, a guide waist-deep in the water',
+        },
       ],
     },
-    // In itinerary order. The two landscapes (night camp, Sandhan gate) take
-    // two columns each on the four-column wall. The night camp, the Sandhan
-    // gate and the canyon are from the Nov–Dec batches (added 18 Dec); the
-    // Ratangad wall, the 200 ft walls and the dusk jeep ride came off (the
-    // last moved to Kokankada), 18 Dec.
+    // In itinerary order. With the highlight above (rappel, raft, the card)
+    // the photos make three full rows of four columns: the two landscapes
+    // (night camp, Sandhan gate) take two columns each. Keep the column count
+    // at eight when adding or removing a photo.
     photos: [
       {
         // The list card's photo: Day 1 starts here. Pinned to the top so the
@@ -495,16 +498,6 @@ export const sandhanRatangad: TrekPage = {
         src: wkCanyon,
         caption: 'Day 2 · Into the valley of shadows',
         alt: 'Three trekkers on the boulders of the Sandhan canyon floor, sheer rock walls on both sides and a shaft of light at the far end',
-      },
-      {
-        src: wkCanyonLaugh,
-        caption: 'Day 2 · Noon, deep inside the canyon',
-        alt: 'The batch sitting on boulders in the Sandhan canyon, laughing, the sunlit rock walls rising behind them',
-      },
-      {
-        src: wkRaft,
-        caption: 'Day 2 · The raft crossing',
-        alt: 'A trekker on a small barrel raft pulled along a guide rope through a deep pool between the Sandhan canyon walls, a guide waist-deep in the water',
       },
     ],
     timeline: {
