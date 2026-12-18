@@ -27,6 +27,11 @@ export function formatRange(from: Date, to: Date): string {
   return `${from.getUTCDate()} ${MONTHS[from.getUTCMonth()]}–${to.getUTCDate()} ${MONTHS[to.getUTCMonth()]}`
 }
 
+/** “Fri” */
+export function weekdayShort(d: Date): string {
+  return WEEKDAYS[d.getUTCDay()]
+}
+
 /** “Oct” */
 export function monthShort(d: Date): string {
   return MONTHS[d.getUTCMonth()]

@@ -45,6 +45,14 @@
   --font-sans: var(--font-mukta), system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
 
+  /* treks carousel (phones): the story-style bar under the card on screen.
+     Keep the duration in step with INTERVAL in TrekCarousel.tsx. */
+  --animate-slide-progress: slide-progress 3500ms linear forwards;
+  @keyframes slide-progress {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
   /* gallery: sign-a ⇄ sign-b crossfade (the motorbike) */
   --animate-sign-swap: sign-swap 6s ease-in-out infinite;
   @keyframes sign-swap {

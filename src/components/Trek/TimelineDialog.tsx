@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { whatsAppLink } from '@/lib/content'
-import { addDays, formatDay, formatRange, monthShort } from '@/lib/dates'
+import { addDays, formatDay, formatRange, monthShort, weekdayShort } from '@/lib/dates'
 import { weekendBookingMessage, type Batch, type WeekendProgramme } from '@/lib/treks'
 
 const chip =
@@ -40,7 +40,8 @@ function ChipText({ batch: b, short }: { batch: Batch; short: boolean }) {
  *  link. A batch's seat count (“8 seats only”, or “5 of 8 booked · 3 left”
  *  once `booked` is set) shows in the dialog under the chosen batch, and in
  *  the single-batch header; with several batches the header shows only the
- *  chips (the booking terms carry the batch size). On phones the
+ *  chips and when they leave and come back (the booking terms carry the
+ *  batch size). On phones the
  *  page shows a single row of facts — dates, price, seats — and a flat
  *  button instead, so the header reads calmly before the photos. */
 export default function TimelineDialog({ programme: p }: { programme: WeekendProgramme }) {
@@ -69,16 +70,31 @@ export default function TimelineDialog({ programme: p }: { programme: WeekendPro
   const close = () => ref.current?.close()
 
   const days = timeline.blocks.map((b) => b.day)
-  const departsLine = (b: Batch) =>
-    t('departsLine', {
-      from: formatDay(addDays(b.day1, Math.min(...days) - 1)),
-      to: formatDay(addDays(b.day1, Math.max(...days) - 1)),
-    })
+  const leaves = (b: Batch) => addDays(b.day1, Math.min(...days) - 1)
+  const back = (b: Batch) => addDays(b.day1, Math.max(...days) - 1)
+  const departsLine = (b: Batch) => t('departsLine', { from: formatDay(leaves(b)), to: formatDay(back(b)) })
   const seatsText = (seats: NonNullable<Batch['seats']>) =>
     seats.booked === undefined
       ? t('seatsOnly', { total: seats.total })
       : t('seatsLine', { booked: seats.booked, total: seats.total, left: seats.total - seats.booked })
   const dates = (b: Batch) => formatRange(addDays(b.day1, 0), addDays(b.day1, 1))
+  // With several batches the header shows when they leave and come back: one
+  // line by weekday when every batch keeps the same days (“Departs Fri night
+  // · back Mon morning”), else one dated line per batch — a holiday batch
+  // that runs midweek must not read like the others.
+  const sameDays = timeline.batches.every(
+    (b) =>
+      weekdayShort(leaves(b)) === weekdayShort(leaves(timeline.batches[0])) &&
+      weekdayShort(back(b)) === weekdayShort(back(timeline.batches[0])),
+  )
+  const departsSummary = sameDays
+    ? [
+        t('departsLine', {
+          from: weekdayShort(leaves(timeline.batches[0])),
+          to: weekdayShort(back(timeline.batches[0])),
+        }),
+      ]
+    : timeline.batches.map((b) => `${dates(b)}: ${departsLine(b)}`)
 
   const firstMonth = monthShort(addDays(timeline.batches[0].day1, 0))
   const sameMonth = timeline.batches.every(
@@ -126,6 +142,15 @@ export default function TimelineDialog({ programme: p }: { programme: WeekendPro
           </div>
         )}
       </dl>
+      {!single && (
+        <div className="mt-2.5 text-[13px] leading-[1.5] text-ink-soft lg:hidden">
+          {departsSummary.map((line) => (
+            <p key={line} className="m-0">
+              {line}
+            </p>
+          ))}
+        </div>
+      )}
 
       <div className="hidden lg:block">
         <div className="text-[11px] tracking-[.14em] text-moss-500 uppercase lg:text-[12px]">
@@ -149,6 +174,11 @@ export default function TimelineDialog({ programme: p }: { programme: WeekendPro
                 </button>
               ))}
             </div>
+            {departsSummary.map((line) => (
+              <p key={line} className="mt-1.5 mb-0 text-[14px] text-ink-soft lg:text-[15px]">
+                {line}
+              </p>
+            ))}
           </>
         )}
       </div>

@@ -36,7 +36,7 @@ export default function Departures() {
           {departures.map((d) => (
             <Link
               key={d.date + d.dest}
-              href="/treks/sahyadri"
+              href={d.href}
               className="block border-t border-line py-4"
             >
               <span className="flex items-baseline justify-between gap-3">
@@ -105,7 +105,7 @@ export default function Departures() {
         {departures.map((d) => (
           <Link
             key={d.date + d.dest}
-            href="/treks/sahyadri"
+            href={d.href}
             className="grid grid-cols-[150px_1fr_170px_130px_140px_180px] items-center gap-x-6 border-b border-line py-[22px] hover:bg-cream-hover"
           >
             <span className="block text-[18px] font-semibold text-forest-950">{d.date}</span>

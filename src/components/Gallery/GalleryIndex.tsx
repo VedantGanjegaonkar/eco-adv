@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { galleryIndex } from '@/lib/albums'
-import { sahyadri } from '@/lib/treks'
 import AlbumCard from './AlbumCard'
 
 /** /gallery — one card per trek that has run, newest first: the trek's name
@@ -36,7 +35,7 @@ export default function GalleryIndex() {
 
         <p className="mt-10 mb-0 border-t border-line pt-5 text-[15px] text-ink-soft lg:mt-14 lg:text-[16px]">
           {t('nextLine')}{' '}
-          <Link href={`/treks/${sahyadri.slug}`} className="group font-semibold">
+          <Link href="/treks" className="group font-semibold">
             {/* Colour on the span: the global `a { color }` rule outranks utilities on the anchor. */}
             <span className="text-ember-600 group-hover:text-ember-800">{t('nextCta')}</span>
           </Link>

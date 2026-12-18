@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import type { StoryAlbum as StoryAlbumData, StoryLayout, StoryMedia } from '@/lib/albums'
 import { addDays, formatDay } from '@/lib/dates'
-import { sahyadri } from '@/lib/treks'
+import { sandhanRatangad } from '@/lib/treks'
 import GalleryMotionProvider from './GalleryMotionProvider'
 import LoopClip from './LoopClip'
 
@@ -109,7 +109,7 @@ function Media({ item, t }: { item: StoryMedia; t: (key: 'soundOn' | 'soundOff')
  *  The programme still runs, so it closes on the next batch, not on a plan. */
 export default function StoryAlbum({ album }: { album: StoryAlbumData }) {
   const t = useTranslations('storyAlbum')
-  const weekend = sahyadri.weekend
+  const weekend = sandhanRatangad.weekend
   const next = weekend.timeline.batches.find((b) => b.day1 > album.day1)
 
   return (
@@ -266,7 +266,7 @@ export default function StoryAlbum({ album }: { album: StoryAlbumData }) {
           </div>
           <div className="mt-6 flex flex-col gap-4 lg:mt-0 lg:flex-none lg:items-end">
             <Link
-              href={`/treks/${sahyadri.slug}`}
+              href={`/treks/${sandhanRatangad.slug}`}
               className="block rounded-[3px] bg-ember-600 px-5 py-[15px] text-center text-[17px] font-semibold whitespace-nowrap hover:bg-ember-800 lg:inline-block lg:px-[38px] lg:py-[17px]"
             >
               {/* Colour on the span: the global `a { color }` rule outranks utilities on the anchor. */}

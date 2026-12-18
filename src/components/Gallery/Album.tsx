@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import BatchPhotos from '@/components/Trek/BatchPhotos'
 import type { Album as AlbumData } from '@/lib/albums'
-import { sahyadri } from '@/lib/treks'
+import { sandhanRatangad } from '@/lib/treks'
 
 function Label({ children }: { children: React.ReactNode }) {
   return <div className="text-[11px] tracking-[.14em] text-moss-500 uppercase lg:text-[12px]">{children}</div>
@@ -64,7 +64,7 @@ export default function Album({ album }: { album: AlbumData }) {
         <div className="mx-auto max-w-[1440px] px-5 pt-7 pb-8 lg:px-14 lg:pt-[72px] lg:pb-20">
           <div className="lg:flex lg:items-baseline lg:justify-between lg:gap-10">
             <h2 className="m-0 font-serif text-[22px] leading-[1.15] font-normal text-forest-950 lg:text-[28px]">
-              {t('photosHeading', { from: p.photosFrom })}
+              {t('photosHeading', { from: p.photosFrom ?? album.date })}
             </h2>
             <p className="mt-1 mb-0 text-[14px] text-ink-soft lg:mt-0 lg:text-[16px]">{t('photosSub')}</p>
           </div>
@@ -145,14 +145,14 @@ export default function Album({ album }: { album: AlbumData }) {
           <div>
             <div className="text-[13px] tracking-[.16em] text-sand-300 uppercase">{t('nextEyebrow')}</div>
             <h2 className="m-0 mt-3 font-serif text-[32px] leading-[1.08] font-normal text-cream lg:text-[56px]">
-              {sahyadri.weekend.title}
+              {sandhanRatangad.weekend.title}
             </h2>
             <p className="mt-2 mb-0 max-w-[640px] text-[16px] leading-[1.5] text-moss-300 lg:text-[18px]">
-              {sahyadri.weekend.kind}
+              {sandhanRatangad.weekend.kind}
             </p>
           </div>
           <Link
-            href={`/treks/${sahyadri.slug}`}
+            href={`/treks/${sandhanRatangad.slug}`}
             className="mt-6 block flex-none rounded-[3px] bg-ember-600 px-5 py-[15px] text-center text-[17px] font-semibold whitespace-nowrap hover:bg-ember-800 lg:mt-0 lg:inline-block lg:px-[38px] lg:py-[17px]"
           >
             {/* Colour on the span: the global `a { color }` rule outranks utilities on the anchor. */}
