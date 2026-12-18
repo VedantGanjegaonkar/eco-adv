@@ -121,6 +121,9 @@
       "description": "Three January weekends in the Sahyadri — Harihar Fort + Bhaskargad, Sandhan Valley + Ratangad, Kokankada camping + Bhairavgad — overnight train both ways from Vadodara and Surat."
     },
     "heading": "Treks",
+    "mobileKicker": "January treks in the Sahyadri",
+    "carouselLabel": "January treks",
+    "showTrek": "Show trek {n}",
     "facts": [
       "Three January weekends",
       "Overnight sleeper both ways, ex Vadodara",
