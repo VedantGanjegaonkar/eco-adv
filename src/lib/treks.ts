@@ -270,7 +270,7 @@ const departureNight: TimelineBlock = {
   items: [
     {
       time: '10:50 PM',
-      what: 'Ekta Nagar–Dadar SF Express (12928) leaves Vadodara (BRC) — sleeper, overnight to Dadar. Meals in transit are your own.',
+      what: 'Ekta Nagar–Dadar SF Express (12928) leaves Vadodara (BRC) — sleeper, overnight to Dadar.',
     },
     { time: '12:50 AM', what: 'Surat participants board the same train at Surat (ST)' },
   ],
@@ -486,8 +486,8 @@ export const sandhanRatangad: TrekPage = {
       },
       {
         src: wkJeep,
-        caption: 'Open jeep along the lake',
-        alt: 'Trekkers riding in an open jeep above Bhandardara lake, green fields and a flat-topped hill behind them',
+        caption: 'Jeep along the lake',
+        alt: 'Trekkers riding in a jeep above Bhandardara lake, green fields and a flat-topped hill behind them',
       },
       {
         src: wkSandhanGate,
@@ -545,7 +545,7 @@ export const sandhanRatangad: TrekPage = {
           title: 'Sandhan Valley',
           summary: 'The Valley of Shadows — rope, raft, waist-deep · a 120 ft rappel',
           items: [
-            { time: 'Early AM', what: 'Breakfast at camp · open jeeps along the lake to the Sandhan trailhead' },
+            { time: 'Early AM', what: 'Breakfast at camp · jeeps along the lake to the Sandhan trailhead' },
             {
               time: 'Morning',
               what: 'Down into the Valley of Shadows — a canyon about 200 ft deep and 3 ft wide at its narrowest. Rope sections, boulder scrambles and the water crossings by rope and raft, waist-deep.',
@@ -640,7 +640,7 @@ export const kokankadaBhairavgad: TrekPage = {
       {
         src: sdJeepDusk,
         caption: 'Riding up top, at dusk',
-        alt: 'Trekkers sitting on the roof of a white open jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
+        alt: 'Trekkers sitting on the roof of a white jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
       },
     ],
     timeline: {

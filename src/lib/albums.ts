@@ -168,7 +168,7 @@ export const ratangadAlbum: Album = {
           items: [
             {
               time: '10:50 PM',
-              what: 'Ekta Nagar–Dadar Express leaves Vadodara (BRC). Meals in transit are your own.',
+              what: 'Ekta Nagar–Dadar Express leaves Vadodara (BRC).',
             },
           ],
         },
@@ -501,7 +501,7 @@ export const sandhanNovAlbum: StoryAlbum = {
     {
       when: 'Sun 15 Nov · evening',
       title: 'The way home',
-      line: 'Out through the forest gate, goodbyes to our two-day family, then the open jeep as the light went.',
+      line: 'Out through the forest gate, goodbyes to our two-day family, then the jeep as the light went.',
       media: [
         {
           kind: 'photo',
@@ -524,7 +524,7 @@ export const sandhanNovAlbum: StoryAlbum = {
           src: sdJeepDusk,
           time: '18:14',
           caption: 'Riding up top, at dusk',
-          alt: 'Trekkers sitting on the roof of a white open jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
+          alt: 'Trekkers sitting on the roof of a white jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
           layout: { col: 'lg:col-start-10 lg:col-span-3' },
         },
       ],
