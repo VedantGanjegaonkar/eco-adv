@@ -131,7 +131,7 @@ export default function WeekendProgramme({ programme: p }: { programme: Programm
               <p className="mt-1 mb-0 hidden text-[16px] text-ink-soft lg:mt-0 lg:block">{t('photosSub')}</p>
             </div>
             {p.highlight && <PhotoHighlight highlight={p.highlight} albumCta={t('highlightAlbumCta')} />}
-            <BatchPhotos photos={p.photos} label={t('photosLabel')} />
+            <BatchPhotos photos={p.photos} label={t('photosLabel')} compact />
           </div>
         )}
 

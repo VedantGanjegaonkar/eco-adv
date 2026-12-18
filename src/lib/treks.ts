@@ -32,14 +32,11 @@ import dayAadrai from '@/assets/treks/sahyadri/day-aadrai.jpg'
 import wkKokankada from '@/assets/treks/sahyadri/weekend-01-kokankada.jpg'
 import wkJeep from '@/assets/treks/sahyadri/weekend-04-jeep.jpg'
 import wkCanyon from '@/assets/treks/sahyadri/weekend-07-canyon.jpg'
-import wkWalls from '@/assets/treks/sahyadri/weekend-09-walls.jpg'
 import wkRaft from '@/assets/treks/sahyadri/weekend-10-raft.jpg'
-import wkRappel from '@/assets/treks/sahyadri/weekend-11-rappel.jpg'
 import wkRappelRope from '@/assets/treks/sahyadri/weekend-11a-rappel-rope.jpg'
 import wkNightCamp from '@/assets/treks/sahyadri/weekend-12-night-camp.jpg'
 import wkSandhanGate from '@/assets/treks/sahyadri/weekend-13-sandhan-gate.jpg'
 import wkCanyonLaugh from '@/assets/treks/sahyadri/weekend-14-canyon-laugh.jpg'
-import ratWall from '@/assets/gallery/ratangad/batch-7-wall.jpg'
 import ratKonkankada from '@/assets/gallery/ratangad/batch-4-konkankada.jpg'
 import sdKokankadaSunset from '@/assets/gallery/sandhan-14-nov/01-kokankada-sunset.jpg'
 import sdTemple from '@/assets/gallery/sandhan-14-nov/00a-temple.jpg'
@@ -70,6 +67,9 @@ export type BatchPhoto = {
    *  its tile over a blurred copy of itself. For a photo whose edges matter
    *  (a sign along the top) and whose shape does not match the tile. */
   fit?: 'contain'
+  /** Literal Tailwind object-position class for where a crop keeps focus —
+   *  used by the highlight's single photo on phones. */
+  position?: string
 }
 
 export type PhotoHighlight = {
@@ -433,31 +433,24 @@ export const sandhanRatangad: TrekPage = {
     highlight: {
       eyebrow: 'Included in every batch',
       title: 'A 120 ft rappel in Sandhan Valley',
-      line: 'Down the rock wall of the valley on Day 2. It is for everyone: helmet, harness and a guide on your rope. Photos from the 14–15 Nov batch.',
+      line: 'Down the rock wall of the valley on Day 2. It is for everyone: helmet, harness and a guide on your rope. Photo from the 14–15 Nov batch.',
       albumSlug: 'sandhan-valley-14-nov-2026',
       photos: [
         {
           src: wkRappelRope,
+          // The climber is low in the frame.
+          position: 'object-[50%_72%]',
           caption: 'Day 2 · On the rope',
           alt: 'A trekker in a red helmet on the twin ropes near the foot of the rappel wall in Sandhan Valley, trees and sky above',
         },
-        {
-          src: wkRappel,
-          caption: 'Day 2 · Down',
-          alt: 'A trekker in a red helmet and harness at the foot of the rappel wall in Sandhan Valley, arms flung wide, ropes coiled on the rock',
-        },
       ],
     },
-    // In itinerary order, laid out for the four-column wall: the two
-    // landscapes (night camp, Sandhan gate) take two columns each, so the
-    // twelve columns make three full rows. The night camp, the Sandhan gate
-    // and the canyon are from the Nov–Dec batches (added 18 Dec).
+    // In itinerary order. The two landscapes (night camp, Sandhan gate) take
+    // two columns each on the four-column wall. The night camp, the Sandhan
+    // gate and the canyon are from the Nov–Dec batches (added 18 Dec); the
+    // Ratangad wall, the 200 ft walls and the dusk jeep ride came off (the
+    // last moved to Kokankada), 18 Dec.
     photos: [
-      {
-        src: ratWall,
-        caption: 'Day 1 · The Sahyadri wall from Ratangad',
-        alt: 'A trekker leaning on a railing on Ratangad, looking out at the layered cliffs of the Sahyadri wall',
-      },
       {
         src: wkNightCamp,
         caption: 'Day 1 night · Fairy lights and one guitar',
@@ -491,19 +484,9 @@ export const sandhanRatangad: TrekPage = {
         alt: 'The batch sitting on boulders in the Sandhan canyon, laughing, the sunlit rock walls rising behind them',
       },
       {
-        src: wkWalls,
-        caption: 'Day 2 · 200 ft of rock either side',
-        alt: 'Sandhan Valley from the canyon floor — two towering rock walls, a narrow strip of sky and small figures with arms raised among the boulders',
-      },
-      {
         src: wkRaft,
         caption: 'Day 2 · The raft crossing',
         alt: 'A trekker on a small barrel raft pulled along a guide rope through a deep pool between the Sandhan canyon walls, a guide waist-deep in the water',
-      },
-      {
-        src: sdJeepDusk,
-        caption: 'Day 2 · Riding up top, at dusk',
-        alt: 'Trekkers sitting on the roof of a white open jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
       },
     ],
     timeline: {
@@ -580,8 +563,8 @@ export const sandhanRatangad: TrekPage = {
 // are on the route (the creative shows the temple and the cave, so those are
 // in); rappelling; minimum age. The 25–26 Jan batch runs Mon–Tue (Republic
 // Day is the Tuesday), so it leaves Sunday night and is back Wednesday 5:30 AM.
-// Photos are from Harishchandragad days of the Oct–Nov lakeside batches —
-// none shows the fort-top camp.
+// Photos are from the Oct–Nov lakeside batches — Harishchandragad, and the
+// Nov jeep ride out at dusk; none shows the fort-top camp.
 
 export const kokankadaBhairavgad: TrekPage = {
   slug: 'kokankada-bhairavgad',
@@ -619,7 +602,7 @@ export const kokankadaBhairavgad: TrekPage = {
     packing: packing(),
     booking,
     payment,
-    photosFrom: 'our Harishchandragad days, Oct–Nov',
+    photosFrom: 'the Oct and Nov batches',
     photos: [
       {
         src: sdTemple,
@@ -640,6 +623,11 @@ export const kokankadaBhairavgad: TrekPage = {
         src: wkKokankada,
         caption: 'Day 1 · Feet over the edge',
         alt: 'A trekker’s feet hanging over the edge of Kokankada, a sharp ridge and pinnacle falling away into the haze far below',
+      },
+      {
+        src: sdJeepDusk,
+        caption: 'Day 2 · Riding up top, at dusk',
+        alt: 'Trekkers sitting on the roof of a white open jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
       },
     ],
     timeline: {
