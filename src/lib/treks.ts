@@ -404,7 +404,9 @@ export const sandhanRatangad: TrekPage = {
   card: {
     src: ratangadGateGroup,
     alt: 'The batch under the wooden Ratangad entrance arch on a dry, sunny morning, the pinnacle of Ratangad in the haze behind them',
-    position: 'object-[50%_54%]',
+    // The 4:3 card shows the top ~56% of this 3:4 photo's height; 30% starts
+    // it just above the arch board (15–23% down), so the board stays whole.
+    position: 'object-[50%_30%]',
   },
   weekend: {
     title: 'Sandhan Valley + Ratangad',
