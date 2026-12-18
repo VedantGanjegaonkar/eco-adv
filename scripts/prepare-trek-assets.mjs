@@ -100,6 +100,13 @@ const SETS = [
     ],
   },
   {
+    // Harihar Fort + Bhaskargad (January 2027). Cover only, until a batch has
+    // run: the rock-cut staircase, the photo on the January creative. It is
+    // 399×501, so the page shows it inset at about that size, never full-bleed.
+    dir: 'treks/harihar',
+    items: [{ src: `${WIN}/Downloads/harihar_2.jpg`, out: 'cover.jpg', longEdge: 2000, quality: 88 }],
+  },
+  {
     // The Ratangad + Harishchandragad weekend, archived to the photo gallery
     // (6 Nov 2026) when the Sandhan Valley weekend replaced it on the trek page.
     dir: 'gallery/ratangad',

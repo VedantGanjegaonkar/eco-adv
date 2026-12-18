@@ -23,6 +23,7 @@
 import type { StaticImageData } from 'next/image'
 import { addDays, formatRange } from '@/lib/dates'
 import sandhanCover from '@/assets/treks/sahyadri/cover.jpg'
+import hariharCover from '@/assets/treks/harihar/cover.jpg'
 import dayNaneghat from '@/assets/treks/sahyadri/day-naneghat.jpg'
 import dayHarish from '@/assets/treks/sahyadri/day-harishchandragad.jpg'
 import dayAadrai from '@/assets/treks/sahyadri/day-aadrai.jpg'
@@ -146,12 +147,14 @@ export type TrekPage = {
   title: string
   region: string
   summary: string
-  /** Without a cover the hero is a plain dark band — until a batch has run
-   *  and there is a real photo to use. */
+  /** Without a cover the hero is a plain dark band. */
   cover?: StaticImageData
   coverAlt?: string
-  /** Literal Tailwind object-position class for the hero crop. */
+  /** Literal Tailwind object-position class for the hero and card crops. */
   coverPosition?: string
+  /** A small cover (under ~1000 px) is shown inset at about its own size
+   *  beside the title on a dark band, never stretched full-bleed. */
+  coverInset?: boolean
   weekend: WeekendProgramme
   dayTreks: DayTrek[]
 }
@@ -274,7 +277,8 @@ const homeMorning: TimelineBlock = {
 // Still to confirm (KT §3), so left off the page: the railhead (Nashik Road or
 // Igatpuri), the base village, which fort runs on Day 1, the campsite, the
 // hours up and down each fort, the altitude and the minimum age. No batch has
-// run yet, so no photos and no cover.
+// run yet, so no photo wall; the cover is the staircase photo from the
+// January creative (18 Dec 2026), inset because it is only 399×501.
 
 export const hariharBhaskargad: TrekPage = {
   slug: 'harihar-bhaskargad',
@@ -282,6 +286,11 @@ export const hariharBhaskargad: TrekPage = {
   region: 'Trimbakeshwar range · Nashik, Maharashtra',
   summary:
     'Harihar’s rock-cut staircase, carved into the cliff at about 80°, and Bhaskargad — two forts, a night in tents, and the overnight train both ways from Vadodara.',
+  cover: hariharCover,
+  coverAlt:
+    'The rock-cut staircase of Harihar Fort running straight up the face of the rock, trekkers in a line on the steps, a trekker with an orange backpack sitting on the rock in the foreground',
+  coverPosition: 'object-[50%_45%]',
+  coverInset: true,
   weekend: {
     title: 'Harihar Fort + Bhaskargad',
     eyebrow: 'January · 2 batches · start here if it’s your first trek',

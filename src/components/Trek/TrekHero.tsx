@@ -38,8 +38,9 @@ function Titles({ trek, showSummaryOnPhone }: { trek: TrekPage; showSummaryOnPho
 /** The page's cover with the title set into the scrim — the home hero's idiom.
  *  On phones the photo gets most of the first screen with only the region
  *  and its name set low on it; the summary is desktop-only, where it sits in
- *  the dark left-hand scrim. A trek with no photo yet gets a plain dark band
- *  instead, shorter, with the summary on phones too. */
+ *  the dark left-hand scrim. A small photo (`coverInset`) is framed beside the
+ *  title on a dark band instead, and a trek with no photo gets the band alone;
+ *  both show the summary on phones too. */
 export default function TrekHero({ trek }: { trek: TrekPage }) {
   const t = useTranslations('treksPage')
 
@@ -49,6 +50,32 @@ export default function TrekHero({ trek }: { trek: TrekPage }) {
         <div className="mx-auto flex max-w-[1440px] flex-col gap-14 px-5 pt-5 pb-10 lg:gap-24 lg:px-14 lg:pt-7 lg:pb-[72px]">
           <Back label={t('allTreks')} />
           <Titles trek={trek} showSummaryOnPhone />
+        </div>
+      </section>
+    )
+  }
+
+  // A small photo: the dark band, with the photo framed at about its own
+  // size — under the back link on phones, beside the title on desktop.
+  if (trek.coverInset) {
+    return (
+      <section className="bg-forest-950">
+        <div className="mx-auto flex max-w-[1440px] flex-col px-5 pt-5 pb-10 lg:px-14 lg:pt-7 lg:pb-[72px]">
+          <Back label={t('allTreks')} />
+          <div className="mt-5 flex flex-col gap-7 lg:mt-8 lg:flex-row-reverse lg:items-end lg:justify-between lg:gap-14">
+            <div className="relative aspect-[399/501] w-full max-w-[400px] flex-none overflow-hidden rounded-[4px] bg-forest-900 lg:w-[400px]">
+              <Image
+                src={trek.cover}
+                alt={trek.coverAlt ?? ''}
+                fill
+                priority
+                placeholder="blur"
+                sizes="(min-width:1024px) 400px, calc(100vw - 40px)"
+                className="object-cover"
+              />
+            </div>
+            <Titles trek={trek} showSummaryOnPhone />
+          </div>
         </div>
       </section>
     )
