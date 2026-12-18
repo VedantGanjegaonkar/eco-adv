@@ -47,16 +47,16 @@
   },
   "departures": {
     "heading": "Upcoming departures",
-    "month": "October",
-    "explainerMobile": "Sat 10:30pm out, Mon 5:30am back — zero leave. Ex Vadodara · train, cab, breakfast, lunch, trek leader, forest entry and first aid included.",
-    "explainerDesktop": "Overnight train both ways — Sat 10:30pm out, Mon 5:30am back, so no leave from school or office. Ex Vadodara, boarding also at Ahmedabad and Surat. Price includes train, cab, breakfast, lunch, trek leader, forest entry and first aid.",
+    "month": "January",
+    "explainerMobile": "Fri 10:50pm out, Mon 5:30am back — no leave. Ex Vadodara / Surat · sleeper train, jeeps, a night in tents, campsite meals, trek lead, forest entry and first aid included.",
+    "explainerDesktop": "Overnight sleeper both ways — Fri 10:50pm out of Vadodara, Mon 5:30am back, so no leave from school or office. Boarding also at Surat; Mumbai joins at Dadar. Price includes the trains, jeeps, a night in tents, campsite meals, trek lead, forest entry and first aid.",
     "colDates": "Dates",
     "colDestination": "Destination & programme",
     "colDuration": "Duration",
     "colGrade": "Grade",
     "colPrice": "Price",
     "detailsCta": "View details →",
-    "calendarCta": "See the October calendar"
+    "calendarCta": "See all January treks"
   },
   "why": {
     "label": "Why we exist",
@@ -118,19 +118,17 @@
   "treksPage": {
     "meta": {
       "title": "Treks · Eco Adventure & Sports Society",
-      "description": "Where we are taking groups this season: one-day treks and the Sahyadri Weekend — Harishchandragad, a Bhandardara lakeside camp and Sandhan Valley — overnight train both ways from Vadodara."
+      "description": "Three January weekends in the Sahyadri — Harihar Fort + Bhaskargad, Sandhan Valley + Ratangad, Kokankada camping + Bhairavgad — overnight train both ways from Vadodara and Surat."
     },
     "heading": "Treks",
-    "sub": "Where we are taking groups this season. Overnight train both ways, ex Vadodara — boarding also at Ahmedabad and Surat.",
+    "sub": "Three January weekends in the Sahyadri. Overnight sleeper both ways, ex Vadodara — boarding also at Surat, Mumbai joins at Dadar.",
     "learnMore": "Learn more →",
     "allTreks": "All treks",
-    "dayTreksFact": "{count} one-day treks · 31 hrs door to door",
+    "batchesFact": "{count, plural, one {# batch} other {# batches}} · {dates}",
     "weekend": {
-      "eyebrow": "The Sahyadri Weekend · Batches 3–5 · by train",
-      "eyebrowMobile": "The Sahyadri Weekend",
       "photosHeading": "From {from}",
-      "photosSub": "Real photos from our last two batches. No stock, no filters. Solo trekkers welcome.",
-      "photosLabel": "Photos from our last two batches",
+      "photosSub": "Real photos from batches that ran. No stock, no filters. Solo trekkers welcome.",
+      "photosLabel": "Photos from batches that ran",
       "planLabel": "The plan",
       "difficultyLabel": "Difficulty",
       "bookingLabel": "Booking",
@@ -165,6 +163,9 @@
       "factPriceSub": "all in",
       "factSeats": "Seats",
       "factSeatsSub": "per batch"
+    },
+    "faq": {
+      "heading": "Questions we get on WhatsApp"
     },
     "day": {
       "eyebrow": "One-day treks · 31 hrs door to door",
@@ -262,7 +263,7 @@
     "sub": "Real photos from batches that ran — no stock, no filters. Pick a trek to open its album.",
     "open": "Open →",
     "nextLine": "Want to be in the next album?",
-    "nextCta": "See the Sahyadri weekend →"
+    "nextCta": "See the January treks →"
   },
   "storyAlbum": {
     "back": "Gallery",

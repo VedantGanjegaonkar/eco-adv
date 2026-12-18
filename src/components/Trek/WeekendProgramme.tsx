@@ -80,8 +80,8 @@ function Lines({ lines }: { lines: string[] }) {
   )
 }
 
-/** The programme running now — 2D/1N by train. Header with the batch and the
- *  timeline button; photos from the last batch (swipe on phones, a four-column
+/** A weekend programme — 2D/1N by train. Header with the batches and the
+ *  timeline button; photos from batches that ran, when there are any (swipe on phones, a four-column
  *  wall on desktop); then the plan — with good-to-know and packing notes under
  *  it — beside the price, inclusions and booking terms, with WhatsApp as the
  *  single call to action. Phones get a calmer read of the same content: one
@@ -102,8 +102,8 @@ export default function WeekendProgramme({ programme: p }: { programme: Programm
           <div>
             <div className="flex items-center gap-2 text-[10px] font-bold tracking-[.2em] text-ember-600 uppercase lg:text-[13px] lg:tracking-[.16em]">
               <span aria-hidden className="block size-1.5 rounded-full bg-ember-600 lg:size-2" />
-              <span className="lg:hidden">{t('eyebrowMobile')}</span>
-              <span className="hidden lg:inline">{t('eyebrow')}</span>
+              <span className="lg:hidden">{p.eyebrowMobile ?? p.eyebrow}</span>
+              <span className="hidden lg:inline">{p.eyebrow}</span>
             </div>
             <h2 className="m-0 mt-3 font-serif text-[30px] leading-[1.08] font-normal tracking-[-.01em] text-forest-950 lg:mt-3 lg:text-[44px] lg:tracking-normal">
               {p.title}
@@ -121,17 +121,19 @@ export default function WeekendProgramme({ programme: p }: { programme: Programm
           </div>
         </div>
 
-        {/* Photos from the last batch */}
-        <div className="mt-12 lg:mt-12">
-          <div className="lg:flex lg:items-baseline lg:justify-between lg:gap-10">
-            <h3 className="m-0 font-serif text-[20px] leading-[1.15] font-normal text-forest-950 lg:text-[28px]">
-              {t('photosHeading', { from: p.photosFrom })}
-            </h3>
-            <p className="mt-1 mb-0 hidden text-[16px] text-ink-soft lg:mt-0 lg:block">{t('photosSub')}</p>
+        {/* Photos from batches that ran — none yet on a new trek */}
+        {p.photos.length > 0 && (
+          <div className="mt-12 lg:mt-12">
+            <div className="lg:flex lg:items-baseline lg:justify-between lg:gap-10">
+              <h3 className="m-0 font-serif text-[20px] leading-[1.15] font-normal text-forest-950 lg:text-[28px]">
+                {p.photosFrom ? t('photosHeading', { from: p.photosFrom }) : t('photosLabel')}
+              </h3>
+              <p className="mt-1 mb-0 hidden text-[16px] text-ink-soft lg:mt-0 lg:block">{t('photosSub')}</p>
+            </div>
+            {p.highlight && <PhotoHighlight highlight={p.highlight} albumCta={t('highlightAlbumCta')} />}
+            <BatchPhotos photos={p.photos} label={t('photosLabel')} />
           </div>
-          {p.highlight && <PhotoHighlight highlight={p.highlight} albumCta={t('highlightAlbumCta')} />}
-          <BatchPhotos photos={p.photos} label={t('photosLabel')} />
-        </div>
+        )}
 
         {/* The plan beside the facts */}
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[1fr_440px] lg:gap-14">

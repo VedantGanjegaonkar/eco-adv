@@ -1,10 +1,9 @@
 import { useTranslations } from 'next-intl'
 import { departures } from '@/lib/content'
-import { sahyadri } from '@/lib/treks'
 import { Link } from '@/i18n/navigation'
 
 /** Hands the story off to the next departure — the only ember on the page —
- *  and sends the reader to the Sahyadri programme page for the details. */
+ *  and sends the reader to that trek's page for the details. */
 export default function CloseBand() {
   const t = useTranslations('galleryPage.close')
   const d = departures[0]
@@ -24,7 +23,7 @@ export default function CloseBand() {
           </span>
           <span className="text-[20px] font-bold text-cream">{d.price}</span>
           <Link
-            href={`/treks/${sahyadri.slug}`}
+            href={d.href}
             className="mt-3 block rounded-[3px] bg-ember-600 px-5 py-[15px] text-center text-[17px] font-semibold whitespace-nowrap hover:bg-ember-800 lg:mt-0 lg:inline-block lg:px-[38px] lg:py-[17px]"
           >
             {/* Colour on the span: the global `a { color }` rule outranks utilities on the anchor. */}

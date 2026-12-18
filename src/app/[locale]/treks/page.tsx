@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import Header from '@/components/Common/Header'
 import Footer from '@/components/Common/Footer'
 import TrekCard from '@/components/Trek/TrekCard'
-import { trekRegions } from '@/lib/treks'
+import { trekPages } from '@/lib/treks'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -37,7 +37,7 @@ export default async function TreksPage({ params }: Props) {
 
         <section className="mx-auto max-w-[1440px] px-5 py-5 lg:px-14 lg:pt-8 lg:pb-24">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {trekRegions.map((trek) => (
+            {trekPages.map((trek) => (
               <TrekCard key={trek.slug} trek={trek} />
             ))}
           </div>

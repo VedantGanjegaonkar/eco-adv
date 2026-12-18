@@ -50,7 +50,7 @@ export default function Hero() {
               {t('subLong')}
             </p>
             <Link
-              href="/treks/sahyadri"
+              href="/treks"
               className="block rounded-[3px] bg-ember-600 px-5 py-[15px] text-center text-[17px] font-semibold text-cream hover:bg-ember-800 hover:text-cream lg:inline-block lg:w-auto lg:px-[38px] lg:py-[17px] lg:text-[18px]"
             >
               {t('cta')}

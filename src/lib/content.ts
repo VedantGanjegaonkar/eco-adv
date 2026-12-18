@@ -31,11 +31,13 @@ export const img = {
   why: '/uploads/campsite.webp',
 } as const
 
-export type Grade = 'Easy' | 'Moderate' | 'Challenging'
+export type Grade = 'Easy' | 'Easy–Moderate' | 'Moderate' | 'Moderate–Difficult' | 'Challenging'
 
 export const gradeColor: Record<Grade, string> = {
   Easy: 'text-grade-easy',
+  'Easy–Moderate': 'text-grade-easy',
   Moderate: 'text-grade-moderate',
+  'Moderate–Difficult': 'text-grade-moderate',
   Challenging: 'text-ember-800',
 }
 
@@ -49,40 +51,46 @@ export type Departure = {
   spots: string
   /** Keyword parents send on WhatsApp, per the trek posters. */
   whatsAppKeyword: string
+  /** The trek's page. */
+  href: string
 }
 
 export const departures: Departure[] = [
-  // The Sahyadri Weekend — Batches 3–5 (Friday-night departures 27 Nov, 4 Dec,
-  // 11 Dec) as one row, per the itinerary PDF (23 Nov 2026).
+  // The three January 2027 weekends, per the January KT and creatives. Dates
+  // are the two trek days, as on the creatives; the trek pages carry the
+  // Friday-night departure and the Monday 5:30 AM return under them.
   {
-    date: 'Fri 27 NOV · 4 & 11 DEC',
-    dest: 'Sandhan Valley + Harishchandragad',
-    kind: 'The Sahyadri Weekend · Batches 3–5 · 120 ft rappel included · by train',
+    date: '2–3 & 23–24 JAN',
+    dest: 'Harihar Fort + Bhaskargad',
+    kind: 'The Harihar rock-cut staircase · 2 treks, 1 night camping · by train',
+    dur: '2 days · 1 night',
+    grade: 'Easy–Moderate',
+    price: '₹3,650',
+    spots: '8 seats · ₹1,800 advance',
+    whatsAppKeyword: 'HARIHAR',
+    href: '/treks/harihar-bhaskargad',
+  },
+  {
+    date: 'Every Jan weekend',
+    dest: 'Sandhan Valley + Ratangad',
+    kind: 'Best seller · 120 ft rappel included · lakeside camping · by train',
     dur: '2 days · 1 night',
     grade: 'Moderate',
     price: '₹3,950',
     spots: '8 seats · ₹1,800 advance',
     whatsAppKeyword: 'SANDHAN',
+    href: '/treks/sahyadri',
   },
   {
-    date: 'Sat 22 Aug',
-    dest: 'Harishchandragad',
-    kind: 'Sahyadri · Kedareshwar cave and Konkankada cliff',
-    dur: '1 day',
-    grade: 'Easy',
-    price: '₹2,850',
-    spots: '₹1,100 advance',
-    whatsAppKeyword: 'HARISH',
-  },
-  {
-    date: 'Sat 29 Aug',
-    dest: 'Aadrai Jungle Trek',
-    kind: 'Malshej, Sahyadri · rainforest and the top of Kalu falls',
-    dur: '1 day',
-    grade: 'Easy',
-    price: '₹2,850',
-    spots: '₹1,100 advance',
-    whatsAppKeyword: 'AADRAI',
+    date: '9–10 & 25–26 JAN',
+    dest: 'Kokankada Camping + Bhairavgad',
+    kind: 'Fort-top camping at Kokankada · 25–26 Jan is the Republic Day batch · by train',
+    dur: '2 days · 1 night',
+    grade: 'Moderate–Difficult',
+    price: '₹4,250',
+    spots: '8 seats · ₹1,800 advance',
+    whatsAppKeyword: 'KOKANKADA',
+    href: '/treks/kokankada-bhairavgad',
   },
 ]
 
