@@ -21,6 +21,9 @@
  * (sharp's libvips has no HEVC decoder, and the ffmpeg 7.0 build decodes only
  * one tile of an iPhone HEIC grid, so .heic goes through heic-convert.)
  *
+ * An item may carry `extract: { left, top, width, height }` to cut a photo out
+ * of a designed card before resizing.
+ *
  * Usage:
  *   node scripts/prepare-trek-assets.mjs [--check] [--force]
  *
@@ -97,6 +100,27 @@ const SETS = [
         longEdge,
         quality: 80,
       })),
+      // Sandhan Valley + Ratangad, January 2027 (18 Dec 2026): the 5–6 Dec batch.
+      // The cover is the batch under the Ratangad entrance arch. The night camp
+      // is the original photo; the Sandhan gate and the canyon only exist as
+      // Instagram cards (slide_04, slide_06), so `extract` cuts the photo out
+      // of the polaroid frame — no card text, tape or second polaroid.
+      { src: `${WIN}/Downloads/group.jpeg`, out: 'cover-ratangad-gate.jpg', longEdge: 2000, quality: 80 },
+      { src: `${WIN}/Downloads/camping_night_moody.jpg.jpeg`, out: 'weekend-12-night-camp.jpg', longEdge: 1400, quality: 82 },
+      {
+        src: `${WIN}/Downloads/slide_04.jpg.jpeg`,
+        out: 'weekend-13-sandhan-gate.jpg',
+        extract: { left: 82, top: 254, width: 864, height: 566 },
+        longEdge: 1400,
+        quality: 86,
+      },
+      {
+        src: `${WIN}/Downloads/slide_06.jpg.jpeg`,
+        out: 'weekend-14-canyon-laugh.jpg',
+        extract: { left: 274, top: 142, width: 472, height: 712 },
+        longEdge: 1400,
+        quality: 86,
+      },
     ],
   },
   {
@@ -317,8 +341,10 @@ async function prepare(set) {
       console.log(`  ? ${set.dir}/${item.out} would be written from ${item.src}`)
       continue
     }
-    const pipeline = sharp(await readInput(item.src), { failOn: 'error' })
-      .rotate() // honour EXIF orientation before stripping it
+    let pipeline = sharp(await readInput(item.src), { failOn: 'error' }).rotate() // honour EXIF orientation before stripping it
+    // A photo inside a designed card: cut it out first (pixels of the upright source).
+    if (item.extract) pipeline = sharp(await pipeline.toBuffer()).extract(item.extract)
+    pipeline = pipeline
       .flatten({ background: CREAM })
       .resize({ width: item.longEdge, height: item.longEdge, fit: 'inside', withoutEnlargement: true })
       .jpeg({

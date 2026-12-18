@@ -24,26 +24,28 @@
  */
 import type { StaticImageData } from 'next/image'
 import { addDays, formatRange } from '@/lib/dates'
-import sandhanCover from '@/assets/treks/sahyadri/cover.jpg'
+import sandhanCover from '@/assets/treks/sahyadri/cover-ratangad-gate.jpg'
 import hariharCover from '@/assets/treks/harihar/cover.jpg'
 import dayNaneghat from '@/assets/treks/sahyadri/day-naneghat.jpg'
 import dayHarish from '@/assets/treks/sahyadri/day-harishchandragad.jpg'
 import dayAadrai from '@/assets/treks/sahyadri/day-aadrai.jpg'
 import wkKokankada from '@/assets/treks/sahyadri/weekend-01-kokankada.jpg'
-import wkBonfire from '@/assets/treks/sahyadri/weekend-02-bonfire.jpg'
 import wkJeep from '@/assets/treks/sahyadri/weekend-04-jeep.jpg'
-import wkLakeRoad from '@/assets/treks/sahyadri/weekend-05-lake-road.jpg'
 import wkCanyon from '@/assets/treks/sahyadri/weekend-07-canyon.jpg'
 import wkWalls from '@/assets/treks/sahyadri/weekend-09-walls.jpg'
 import wkRaft from '@/assets/treks/sahyadri/weekend-10-raft.jpg'
 import wkRappel from '@/assets/treks/sahyadri/weekend-11-rappel.jpg'
 import wkRappelRope from '@/assets/treks/sahyadri/weekend-11a-rappel-rope.jpg'
+import wkNightCamp from '@/assets/treks/sahyadri/weekend-12-night-camp.jpg'
+import wkSandhanGate from '@/assets/treks/sahyadri/weekend-13-sandhan-gate.jpg'
+import wkCanyonLaugh from '@/assets/treks/sahyadri/weekend-14-canyon-laugh.jpg'
 import ratWall from '@/assets/gallery/ratangad/batch-7-wall.jpg'
 import ratKonkankada from '@/assets/gallery/ratangad/batch-4-konkankada.jpg'
 import sdKokankadaSunset from '@/assets/gallery/sandhan-14-nov/01-kokankada-sunset.jpg'
 import sdTemple from '@/assets/gallery/sandhan-14-nov/00a-temple.jpg'
 import sdKedareshwar from '@/assets/gallery/sandhan-14-nov/00b-kedareshwar-cave.jpg'
 import sdCampSunrise from '@/assets/gallery/sandhan-14-nov/03-camp-sunrise.jpg'
+import sdJeepDusk from '@/assets/gallery/sandhan-14-nov/15-jeep-dusk.jpg'
 
 export type DayTrek = {
   key: string
@@ -382,10 +384,11 @@ export const sandhanRatangad: TrekPage = {
   region: 'Bhandardara · Ahmednagar, Maharashtra',
   summary:
     'Our best seller. Ratangad, a lakeside night at Bhandardara, then down into the Sandhan canyon with a 120 ft rappel — overnight train both ways from Vadodara.',
+  // The 5–6 Dec batch under the Ratangad entrance arch, the fort's pinnacle behind.
   cover: sandhanCover,
   coverAlt:
-    'Two tents on dry grass at the Bhandardara lakeside camp in early light, three people talking on chairs between them, the lake and the Sahyadri ranges behind',
-  coverPosition: 'object-[50%_70%]',
+    'The batch under the wooden Ratangad entrance arch of the Kalsubai Harishchandragad sanctuary on a dry, sunny morning, the pinnacle of Ratangad in the haze behind them',
+  coverPosition: 'object-[50%_54%]',
   weekend: {
     title: 'Sandhan Valley + Ratangad',
     eyebrow: 'Best seller · every January weekend · by train',
@@ -418,7 +421,7 @@ export const sandhanRatangad: TrekPage = {
     ]),
     booking,
     payment,
-    photosFrom: 'the Oct and Nov batches',
+    photosFrom: 'the Oct, Nov and Dec batches',
     highlight: {
       eyebrow: 'Included in every batch',
       title: 'A 120 ft rappel in Sandhan Valley',
@@ -437,6 +440,9 @@ export const sandhanRatangad: TrekPage = {
         },
       ],
     },
+    // In itinerary order, laid out for the four-column wall: the two
+    // landscapes (night camp, Sandhan gate) take two columns each, so the
+    // twelve columns make three full rows. 5–6 Dec photos are new (18 Dec).
     photos: [
       {
         src: ratWall,
@@ -444,9 +450,9 @@ export const sandhanRatangad: TrekPage = {
         alt: 'A trekker leaning on a railing on Ratangad, looking out at the layered cliffs of the Sahyadri wall',
       },
       {
-        src: wkBonfire,
-        caption: 'Day 1 night · Grilled over the coals',
-        alt: 'A trekker on a chair by the bonfire at the Bhandardara camp at night, holding up a grilled skewer',
+        src: wkNightCamp,
+        caption: 'Day 1 night · Fairy lights and one guitar',
+        alt: 'The batch sitting on a ground sheet in front of tents strung with fairy lights at night, one of them playing a guitar, the dark outline of the hills behind',
       },
       {
         src: sdCampSunrise,
@@ -459,14 +465,19 @@ export const sandhanRatangad: TrekPage = {
         alt: 'Trekkers riding in an open jeep above Bhandardara lake, green fields and a flat-topped hill behind them',
       },
       {
-        src: wkLakeRoad,
-        caption: 'Day 2 · The road to Sandhan',
-        alt: 'View from the bonnet of a yellow jeep along a lakeside road, dry grass on one side and the lake and hills ahead',
+        src: wkSandhanGate,
+        caption: 'Day 2 · Into the valley, at the gate',
+        alt: 'The batch of eight and their trek leader standing under the green arched forest gate at the start of Sandhan Valley, trees behind and a shaft of sunlight falling through',
       },
       {
         src: wkCanyon,
         caption: 'Day 2 · Into the valley of shadows',
         alt: 'Three trekkers on the boulders of the Sandhan canyon floor, sheer rock walls on both sides and a shaft of light at the far end',
+      },
+      {
+        src: wkCanyonLaugh,
+        caption: 'Day 2 · Noon, deep inside the canyon',
+        alt: 'The batch sitting on boulders in the Sandhan canyon, laughing, the sunlit rock walls rising behind them',
       },
       {
         src: wkWalls,
@@ -477,6 +488,11 @@ export const sandhanRatangad: TrekPage = {
         src: wkRaft,
         caption: 'Day 2 · The raft crossing',
         alt: 'A trekker on a small barrel raft pulled along a guide rope through a deep pool between the Sandhan canyon walls, a guide waist-deep in the water',
+      },
+      {
+        src: sdJeepDusk,
+        caption: 'Day 2 · Riding up top, at dusk',
+        alt: 'Trekkers sitting on the roof of a white open jeep on a mountain road at dusk, the pinnacles of the Sahyadri behind',
       },
     ],
     timeline: {
