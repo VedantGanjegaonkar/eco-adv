@@ -79,7 +79,7 @@ export const departures: Departure[] = [
     price: '₹3,950',
     spots: '8 seats · ₹1,800 advance',
     whatsAppKeyword: 'SANDHAN',
-    href: '/treks/sahyadri',
+    href: '/treks/sandhan-ratangad',
   },
   {
     date: '9–10 & 25–26 JAN',

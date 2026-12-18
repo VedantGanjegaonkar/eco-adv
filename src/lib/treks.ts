@@ -3,14 +3,16 @@
  * weekend packages in the Sahyadri, all ex-Vadodara / Surat on the overnight
  * sleeper, 2 days · 2 treks · 1 night in tents:
  *  - Harihar Fort + Bhaskargad (₹3,650) — the entry product
- *  - Sandhan Valley + Ratangad (₹3,950) — the best seller, kept at
- *    /treks/sahyadri so links already shared keep working
+ *  - Sandhan Valley + Ratangad (₹3,950) — the best seller
  *  - Kokankada Camping + Bhairavgad (₹4,250) — fort-top camping
  * Facts follow the January KT document (EASS — January Trek Packages, Dec
  * 2026) and the January creatives; anything that document left marked
  * [CONFIRM] is left off the page rather than guessed — see the notes on each
  * package. Shared blocks (inclusions, booking, packing, FAQ) are published
  * identically on all three, as the KT asks.
+ *
+ * /treks/sahyadri is not a trek: it is where the Meta ads land, and shows all
+ * of them (src/app/[locale]/treks/sahyadri). No page may take that slug.
  *
  * Earlier programmes live on as photo albums: Ratangad + Harishchandragad
  * (Oct) and Sandhan Valley (Nov) — see src/lib/albums.ts. The monsoon one-day
@@ -366,7 +368,7 @@ export const hariharBhaskargad: TrekPage = {
 }
 
 // ---------------------------------------------------------------------------
-// B — Sandhan Valley + Ratangad. The best seller, on the original URL.
+// B — Sandhan Valley + Ratangad. The best seller.
 //
 // The KT flagged that the Nov–Dec PDF sold this price as Sandhan Valley +
 // Harishchandragad; January sells it as Sandhan Valley + Ratangad, as the
@@ -375,7 +377,7 @@ export const hariharBhaskargad: TrekPage = {
 // the Sandhan day is the verified Day 2 from the PDF.
 
 export const sandhanRatangad: TrekPage = {
-  slug: 'sahyadri',
+  slug: 'sandhan-ratangad',
   title: 'Sandhan Valley',
   region: 'Bhandardara · Ahmednagar, Maharashtra',
   summary:
