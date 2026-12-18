@@ -8,25 +8,39 @@ const landscapeSizes = '(min-width:1440px) 652px, (min-width:1024px) 48vw, 86vw'
  *  worked out from the grid's own width (container units), so a landscape
  *  tile spanning two columns lines up with the portraits beside it at any
  *  viewport. On phones portraits are held to 3:4 (a 9:16 phone shot would
- *  stretch the whole swipe row) and landscapes keep their shape, top-aligned. */
+ *  stretch the whole swipe row) and landscapes keep their shape, top-aligned.
+ *  A photo marked `fit: 'contain'` is never cropped on desktop either. */
 const tileHeight = 'lg:h-[calc((100cqw_-_72px)/4*4/3)]'
 
 function Photo({ photo }: { photo: BatchPhoto }) {
   const landscape = photo.src.width > photo.src.height
+  const contain = photo.fit === 'contain'
   return (
     <li
       className={`relative flex-none snap-start overflow-hidden rounded-[4px] bg-line lg:w-auto ${tileHeight} ${
         landscape ? 'w-[86vw] lg:col-span-2' : 'w-[64vw] aspect-[3/4] lg:aspect-auto'
       }`}
     >
-      <figure className="m-0 h-full">
+      {/* `contain` on desktop: the whole photo over a blurred, darkened copy of itself. */}
+      {contain && (
+        <Image
+          src={photo.src}
+          alt=""
+          aria-hidden
+          sizes={landscapeSizes}
+          className="absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl brightness-75 lg:block"
+        />
+      )}
+      <figure className="relative m-0 h-full">
         <Image
           src={photo.src}
           alt={photo.alt}
           sizes={landscape ? landscapeSizes : portraitSizes}
           placeholder="blur"
           className={
-            landscape ? `h-auto w-full lg:h-full lg:object-cover ${photo.position ?? ''}` : 'h-full w-full object-cover'
+            landscape
+              ? `h-auto w-full lg:h-full ${contain ? 'lg:object-contain' : 'lg:object-cover'}`
+              : 'h-full w-full object-cover'
           }
         />
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(12,42,23,0)_0%,rgba(12,42,23,.72)_100%)] px-3 pt-8 pb-2.5 text-[12px] font-semibold tracking-[.04em] text-cream lg:px-4 lg:pb-3 lg:text-[13px]">

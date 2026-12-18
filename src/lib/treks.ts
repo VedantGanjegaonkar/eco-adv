@@ -66,10 +66,10 @@ export type BatchPhoto = {
   src: StaticImageData
   alt: string
   caption: string
-  /** Literal Tailwind class for which part of a landscape stays in view when
-   *  the desktop wall crops it to the row height — `lg:object-top` keeps a
-   *  sign at the top of the frame and lets the ground go instead. */
-  position?: string
+  /** `contain`: never cropped on the desktop wall — the whole photo sits in
+   *  its tile over a blurred copy of itself. For a photo whose edges matter
+   *  (a sign along the top) and whose shape does not match the tile. */
+  fit?: 'contain'
 }
 
 export type PhotoHighlight = {
@@ -450,7 +450,8 @@ export const sandhanRatangad: TrekPage = {
     },
     // In itinerary order, laid out for the four-column wall: the two
     // landscapes (night camp, Sandhan gate) take two columns each, so the
-    // twelve columns make three full rows. 5–6 Dec photos are new (18 Dec).
+    // twelve columns make three full rows. The night camp, the Sandhan gate
+    // and the canyon are from the Nov–Dec batches (added 18 Dec).
     photos: [
       {
         src: ratWall,
@@ -474,8 +475,8 @@ export const sandhanRatangad: TrekPage = {
       },
       {
         src: wkSandhanGate,
-        // The arch board sits on the top edge; any crop comes off the ground.
-        position: 'lg:object-top',
+        // 28–29 Nov batch. 4:3, so the 2-column tile would crop it; keep it whole.
+        fit: 'contain',
         caption: 'Day 2 · Into the valley, at the gate',
         alt: 'The batch of eight and their trek leader standing under the green arched forest gate at the start of Sandhan Valley, trees behind and a shaft of sunlight falling through',
       },
