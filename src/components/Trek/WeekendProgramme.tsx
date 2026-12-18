@@ -105,9 +105,10 @@ export default function WeekendProgramme({ programme: p }: { programme: Programm
               <span className="lg:hidden">{p.eyebrowMobile ?? p.eyebrow}</span>
               <span className="hidden lg:inline">{p.eyebrow}</span>
             </div>
-            <h2 className="m-0 mt-3 font-serif text-[30px] leading-[1.08] font-normal tracking-[-.01em] text-forest-950 lg:mt-3 lg:text-[44px] lg:tracking-normal">
+            {/* The page's h1 — the cover above carries no title. */}
+            <h1 className="m-0 mt-3 font-serif text-[30px] leading-[1.08] font-normal tracking-[-.01em] text-forest-950 lg:mt-3 lg:text-[44px] lg:tracking-normal">
               {p.title}
-            </h2>
+            </h1>
             {/* Phones: one short meta line. Desktop: two. */}
             <p className="mt-2.5 mb-0 text-[14px] text-ink-soft lg:hidden">
               {p.dur} · {p.kindShort ?? p.kind}

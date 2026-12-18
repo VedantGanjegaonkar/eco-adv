@@ -21,11 +21,8 @@ function Titles({ trek, showSummaryOnPhone }: { trek: TrekPage; showSummaryOnPho
       <div className="text-[11px] tracking-[.22em] text-sand-300 uppercase lg:text-[13px] lg:tracking-[.16em]">
         {trek.region}
       </div>
-      <h1 className="m-0 mt-2 font-serif text-[48px] leading-[1] font-normal tracking-[-.01em] text-cream lg:mt-[18px] lg:text-[76px] lg:leading-[1.04] lg:tracking-normal">
-        {trek.title}
-      </h1>
       <p
-        className={`mt-5 mb-0 max-w-[480px] text-[16px] leading-[1.55] text-moss-200 lg:block lg:text-[20px] lg:leading-[1.6] ${
+        className={`mt-3 mb-0 max-w-[480px] text-[16px] leading-[1.55] text-moss-200 lg:block lg:text-[20px] lg:leading-[1.6] ${
           showSummaryOnPhone ? '' : 'hidden'
         }`}
       >
@@ -35,10 +32,12 @@ function Titles({ trek, showSummaryOnPhone }: { trek: TrekPage; showSummaryOnPho
   )
 }
 
-/** The page's cover with the title set into the scrim — the home hero's idiom.
+/** The page's cover, with the region and (on desktop) the summary set into the
+ *  scrim. No title on it: the programme's name is the page's h1, just below
+ *  (WeekendProgramme), and saying it twice read as repetition (18 Dec).
  *  On phones the photo gets most of the first screen with only the region
- *  and its name set low on it; the summary is desktop-only, where it sits in
- *  the dark left-hand scrim. A small photo (`coverInset`) is framed beside the
+ *  set low on it; the summary is desktop-only, where it sits in the dark
+ *  left-hand scrim. A small photo (`coverInset`) is framed beside the
  *  title on a dark band instead, and a trek with no photo gets the band alone;
  *  both show the summary on phones too. */
 export default function TrekHero({ trek }: { trek: TrekPage }) {
