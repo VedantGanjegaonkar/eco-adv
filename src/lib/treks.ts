@@ -200,20 +200,20 @@ const travelIncluded = (railhead: string) => [
 
 const restIncluded = [
   'Forest entry charges',
-  'Campsite meals: Day 1 dinner, Day 2 breakfast and lunch',
+  'Meals: Day 1 lunch and dinner, Day 2 breakfast and lunch',
   'Trek lead and local guides',
   'First aid support',
 ]
 
 const notIncluded = [
-  'All meals outside the campsite. We halt for food during travel and on the trek; what you eat is your own choice',
+  'Day 2 dinner, on the way home',
   'Personal expenses, porterage',
   'Travel insurance',
   'Anything not listed under Included',
 ]
 
 const mealsNote =
-  'Day 1 dinner and Day 2 breakfast and lunch are campsite meals, included. For every other meal we halt during travel and on the trek; what you eat there is your own choice and cost.'
+  'Day 1 lunch and dinner and Day 2 breakfast and lunch are included, in every programme. Only Day 2 dinner, on the way home, is your own.'
 
 const booking = [
   '8 seats per batch — the batch closes when full',
@@ -348,7 +348,7 @@ export const hariharBhaskargad: TrekPage = {
           items: [
             { time: 'Early AM', what: 'Arrive Dadar — Mumbai participants join here · train to the railhead' },
             { time: 'Morning', what: 'Jeeps to the base village' },
-            { time: 'Lunch', what: 'Lunch at the base village — local Marathi food' },
+            { time: 'Lunch', what: 'Lunch at the base village — local Marathi food (included)' },
             { time: 'Afternoon', what: 'Trek up Bhaskargad, a historic watchtower fort' },
             { time: 'Sunset', what: 'Watch the sunset from the top · down to the campsite' },
           ],
@@ -528,6 +528,7 @@ export const sandhanRatangad: TrekPage = {
               time: 'Morning',
               what: 'Jeeps from Kasara to Ratanwadi, the Ratangad base · start the climb (about 7 km, approx. 3 hrs, a few steep and ladder sections)',
             },
+            { time: 'Lunch', what: 'Lunch (included)' },
             { time: 'Afternoon', what: 'The Sahyadri wall from the top · descend · jeeps to Bhandardara' },
           ],
         },
@@ -540,7 +541,7 @@ export const sandhanRatangad: TrekPage = {
             { time: 'Evening', what: 'Tents pitched on the lakeside at Bhandardara, nothing between you and the water' },
             {
               time: 'Night',
-              what: 'Campsite dinner — bhakri, pithla, dal-rice — then the bonfire, one guitar and whatever you grill over the coals',
+              what: 'Campsite dinner (included) — bhakri, pithla, dal-rice — then the bonfire, one guitar and whatever you grill over the coals',
             },
           ],
         },
@@ -549,7 +550,7 @@ export const sandhanRatangad: TrekPage = {
           title: 'Sandhan Valley',
           summary: 'The Valley of Shadows — rope, raft, waist-deep · a 120 ft rappel',
           items: [
-            { time: 'Early AM', what: 'Breakfast at camp · jeeps along the lake to the Sandhan trailhead' },
+            { time: 'Early AM', what: 'Breakfast at camp (included) · jeeps along the lake to the Sandhan trailhead' },
             {
               time: 'Morning',
               what: 'Down into the Valley of Shadows — a canyon about 200 ft deep and 3 ft wide at its narrowest. Rope sections, boulder scrambles and the water crossings by rope and raft, waist-deep.',
@@ -663,6 +664,7 @@ export const kokankadaBhairavgad: TrekPage = {
           items: [
             { time: 'Early AM', what: 'Arrive Dadar — Mumbai participants join here · local train Dadar → Kasara (about 2 hrs)' },
             { time: 'Morning', what: 'Jeeps from Kasara to the Harishchandragad base · start the climb' },
+            { time: 'Lunch', what: 'Lunch (included)' },
             { time: 'Afternoon', what: 'Harishchandreshwar temple and Kedareshwar cave, the Shivling standing in water' },
             {
               time: 'Sunset',

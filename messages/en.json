@@ -48,8 +48,8 @@
   "departures": {
     "heading": "Upcoming departures",
     "month": "January",
-    "explainerMobile": "Fri 10:50pm out, Mon 5:30am back — no leave. Ex Vadodara / Surat · sleeper train, jeeps, a night in tents, campsite meals, trek lead, forest entry and first aid included.",
-    "explainerDesktop": "Overnight sleeper both ways — Fri 10:50pm out of Vadodara, Mon 5:30am back, so no leave from school or office. Boarding also at Surat; Mumbai joins at Dadar. Price includes the trains, jeeps, a night in tents, campsite meals, trek lead, forest entry and first aid.",
+    "explainerMobile": "Fri 10:50pm out, Mon 5:30am back — no leave. Ex Vadodara / Surat · sleeper train, jeeps, a night in tents, meals, trek lead, forest entry and first aid included.",
+    "explainerDesktop": "Overnight sleeper both ways — Fri 10:50pm out of Vadodara, Mon 5:30am back, so no leave from school or office. Boarding also at Surat; Mumbai joins at Dadar. Price includes the trains, jeeps, a night in tents, meals, trek lead, forest entry and first aid.",
     "colDates": "Dates",
     "colDestination": "Destination & programme",
     "colDuration": "Duration",
