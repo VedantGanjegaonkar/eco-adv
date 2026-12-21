@@ -5,10 +5,29 @@ import Footer from '@/components/Common/Footer'
 import TrekCard from '@/components/Trek/TrekCard'
 import TrekCarousel from '@/components/Trek/TrekCarousel'
 import { trekPages } from '@/lib/treks'
+import { siteUrl } from '@/lib/siteUrl'
+import shareCard from '@/assets/og/treks.jpg'
 
+/** The link preview for /treks and /treks/sahyadri — what WhatsApp, Instagram
+ *  and Facebook show when the link is shared: a 1200×630 card of the three
+ *  January treks (src/assets/og/treks.jpg, 71 KB; WhatsApp skips big images). */
 export async function treksIndexMetadata(locale: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'treksPage.meta' })
-  return { title: t('title'), description: t('description') }
+  const title = t('shareTitle')
+  const description = t('shareDescription')
+  return {
+    metadataBase: siteUrl(),
+    title: t('title'),
+    description: t('description'),
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      siteName: 'Eco Adventure & Sports Society',
+      images: [{ url: shareCard.src, width: 1200, height: 630, alt: t('shareAlt') }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [shareCard.src] },
+  }
 }
 
 /** The trek that opens the carousel on phones. */

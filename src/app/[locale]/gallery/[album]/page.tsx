@@ -6,6 +6,7 @@ import Footer from '@/components/Common/Footer'
 import Album from '@/components/Gallery/Album'
 import StoryAlbum from '@/components/Gallery/StoryAlbum'
 import { albums, findAlbum } from '@/lib/albums'
+import { siteUrl } from '@/lib/siteUrl'
 
 type Props = {
   params: Promise<{ locale: string; album: string }>
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = t('metaTitle', { title: album.title })
   return {
     // The root layout sets no metadataBase; the OG image needs an absolute URL.
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+    metadataBase: siteUrl(),
     title,
     description: album.summary,
     openGraph: {

@@ -9,6 +9,7 @@ import DayTreks from '@/components/Trek/DayTreks'
 import TrekFaq from '@/components/Trek/TrekFaq'
 import { site } from '@/lib/content'
 import { findTrekPage, trekFaq, trekPages } from '@/lib/treks'
+import { siteUrl } from '@/lib/siteUrl'
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${trek.weekend.title}, ${trek.weekend.price} — Treks · ${site.name}`
   return {
     // The root layout sets no metadataBase; the OG image needs an absolute URL.
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+    metadataBase: siteUrl(),
     title,
     description: trek.summary,
     openGraph: {

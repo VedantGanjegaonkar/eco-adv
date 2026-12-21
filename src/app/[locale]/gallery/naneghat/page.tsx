@@ -8,6 +8,7 @@ import RiseField from '@/components/Gallery/RiseField'
 import CloseBand from '@/components/Gallery/CloseBand'
 import AlbumsBand from '@/components/Gallery/AlbumsBand'
 import { naneghat } from '@/lib/gallery'
+import { siteUrl } from '@/lib/siteUrl'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const poster = naneghat.posters.wave
   return {
     // The root layout sets no metadataBase; the OG image needs an absolute URL.
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+    metadataBase: siteUrl(),
     title: t('title'),
     description: t('description'),
     openGraph: {
